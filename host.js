@@ -975,6 +975,8 @@
        不再化龙，也不再出现「粒子名单」；正式名单只出一次 */
     var T_POUR = 420;                 /* 金池加速蓄势 */
     var T_FIRST = 6000;               /* 前 6 秒全部留给全屏名阵化光乱斗 */
+    var RUSH_DUR = 4400;
+    var rushStart = T_FIRST - 80 - RUSH_DUR;
     var T_SUCK_END = T_FIRST - 300;   /* 光团被吸拢到池心 */
     var T_SUCK = T_SUCK_END - 420;    /* 开始吸拢 */
     var T_PULL = T_SUCK - 900;        /* 池心引力启动：全场光团被螺旋拽向中心 */
@@ -991,6 +993,16 @@
     var T_LOCK = T_FIRST, T_SEAL = T_FIRST;
 
     var narrow = W < 760;
+    var rush = null;
+    if (window.XY_NY && window.XY_NY.createNameRush) {
+      try {
+        rush = window.XY_NY.createNameRush({
+          W: W, H: H, narrow: narrow, mode: String(fxMode),
+          names: (candidates && candidates.length ? candidates : names),
+          winners: names, dpr: dpr
+        });
+      } catch (e) { rush = null; }
+    }
     var minDim = Math.min(W, H);
     var poolCx = W / 2, poolCy = H * 0.50;
     var poolRx = Math.min(W * 0.26, minDim * 0.30, 260);
@@ -1772,6 +1784,29 @@
       if (myRun !== stageRunId) return;
       st.classList.add('s-charge');
     }, T_POUR);
+    if (rush) {
+      rush.events.forEach(function (ev, idx) {
+        stageLater(function () {
+          if (myRun !== stageRunId) return;
+          sfxTone(64 - idx * 3, 0.18, 'sine', 0.070);
+          sfxTone(1305 + idx * 110, 0.07, 'triangle', 0.018);
+          sfxSweep(360, 1220, 0.28, 'triangle', 0.018);
+        }, rushStart + ev + 370);
+        stageLater(function () {
+          if (myRun !== stageRunId) return;
+          sfxSweep(1460 + idx * 180, 250, 0.30, 'sawtooth', 0.024);
+        }, rushStart + ev + 650);
+      });
+      stageLater(function () {
+        if (myRun !== stageRunId) return;
+        sfxSweep(165, 1120, 0.78, 'triangle', 0.030);
+        sfxTone(52, 0.5, 'sine', 0.060);
+      }, rushStart + 3560);
+      stageLater(function () {
+        if (myRun !== stageRunId) return;
+        sfxTone(48, 0.55, 'sine', 0.075);
+      }, rushStart + 4210);
+    }
     stageLater(function () {
       if (myRun !== stageRunId) return;
       st.classList.remove('s-charge');
@@ -5412,6 +5447,10 @@
           ctx.drawImage(sprites[p.ci], x - d * 0.5, y - d * 0.5, d, d);
         }
         ctx.restore();
+      }
+
+      if (rush && el >= rushStart && el <= T_FIRST - 80) {
+        try { window.XY_NY.drawNameRush(ctx, rush, el - rushStart); } catch (e) { /* 单帧异常不影响主流程 */ }
       }
 
       ctx.globalAlpha = 1;

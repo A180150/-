@@ -1,7 +1,7 @@
 /* Service Worker — 小鱼家宴
    策略：页面 Network First，静态资源 Cache First，data.json 永远走网络
 */
-const CACHE = 'xiaoyu-home-v37';
+const CACHE = 'xiaoyu-home-v38';
 const ASSETS = [
   './',
   './index.html',
