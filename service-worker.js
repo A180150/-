@@ -1,18 +1,19 @@
 /* Service Worker — 小鱼家宴
-   策略：页面 Network First，静态资源 Cache First
-   网络资源：字体 / hero 图片 / 页面本身
+   策略：页面 Network First，静态资源 Cache First，data.json 永远走网络
 */
-const CACHE = 'xiaoyu-home-v17';
+const CACHE = 'xiaoyu-home-v37';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=72',
-  './app.js?v=65',
+  './style.css?v=88',
+  './app.js?v=67',
   './manifest.json',
   './robots.txt',
   './404.html',
   './assets/hero.webp',
-  './assets/avatar.webp'
+  './assets/avatar.webp',
+  './assets/icon-192.png',
+  './assets/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -33,11 +34,13 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
 
-  // 主播抽奖台不接管缓存，永远取网络最新版
-  if (/host\.(html|js)($|\?)/.test(req.url)) return;
+  // 开饭数字随时会被替换，永远走网络，不接管缓存
+  if (/\/data\.json(\?|$)/.test(req.url)) return;
 
-  // 音视频一律交给浏览器原生分段读取：Cache Storage 只能回整段，
-  // Range 请求被吃掉后播放器拿不到可 seek 的响应，起播慢、一路一卡一卡
+  // 抽奖台不接管缓存，永远取网络最新版
+  if (/host\.(html|js)($|\?)/.test(req.url) || /newyear-fx\.js($|\?)/.test(req.url)) return;
+
+  // 直播素材不接管缓存
   if (/\.(mp4|webm|m4a|mp3|m3u8)($|\?)/i.test(req.url) || req.headers.get('range')) return;
 
   // 页面优先取最新版，断网时回退到缓存
@@ -50,22 +53,6 @@ self.addEventListener('fetch', (e) => {
         }
         return resp;
       }).catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
-    );
-    return;
-  }
-
-  // 字体（miaoda 自托管镜像）：Stale While Revalidate（返回旧缓存，后台更新）
-  if (req.url.includes('miaoda.feishu.cn')) {
-    e.respondWith(
-      caches.open(CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          const fetched = fetch(req).then((resp) => {
-            cache.put(req, resp.clone());
-            return resp;
-          }).catch(() => cached);
-          return cached || fetched;
-        })
-      )
     );
     return;
   }

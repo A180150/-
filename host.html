@@ -7,9 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <title>抽奖台 · 小鱼</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2317100a'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23c2452a' stroke-width='1.5'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23f2d79f' font-family='serif'%3E奖%3C/text%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin />
-<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=72" />
+<link rel="stylesheet" href="style.css?v=88" />
 </head>
 <body class="host-page">
 
@@ -24,6 +22,7 @@
   <div class="ht-right">
     <span class="ht-prize"><i>本期</i><b id="hostPrize">家宴名额</b></span>
     <span class="ht-pool"><i>待抽 / 总</i><b id="hostPool">0 / 0</b></span>
+    <button class="btn ghost small" id="exportPub" type="button" title="导出 data.json，替换到线上仓库即可同步首页数字">导出 data.json</button>
     <a class="btn ghost small" href="./">返回首页</a>
   </div>
 </header>
@@ -34,7 +33,7 @@
     <div class="panel-left">
       <div class="lbl-row">
         <label class="lbl">参与名单</label>
-        <span class="admin-flag" id="adminFlag">主播管理态</span>
+        <span class="admin-flag" id="adminFlag">内定编辑中 · 再按 F2 隐藏</span>
         <div class="stats" id="stats">
           <span class="stat-item"><b id="stTotal">0</b><i>已导入</i></span>
           <span class="stat-item"><b id="stPool">0</b><i>待抽</i></span>
@@ -52,7 +51,7 @@
       </div>
       <div class="chips" id="chips"></div>
       <p class="rigged-hint" id="riggedHint" hidden>本轮将有 <b>0</b> 位内定必中 · 点击名单可取消</p>
-      <p class="chips-tip">点击名单上的人，标记「内定」本轮必中 · 观众与截图不显示</p>
+      <p class="chips-tip">按 F2 进入内定编辑，再按 F2 隐藏；开始抽奖会自动隐藏全部标记</p>
     </div>
 
     <div class="panel-right">
@@ -64,12 +63,18 @@
       <label class="lbl">本轮抽几人</label>
       <input class="field" id="countInput" type="number" min="1" max="20" value="3" />
 
+      <label class="lbl">揭晓特效</label>
+      <select class="field fx-select" id="fxSelect" aria-label="揭晓特效"></select>
+      <p class="fx-tip" id="fxTip"></p>
+      <label class="ny-opener-toggle" id="nyOpenerWrap" hidden><input type="checkbox" id="nyOpener" checked /><span>元旦 00:00 开场（2026 → 2027）</span></label>
+
       <div class="draw-wrap">
         <button class="draw-btn" id="drawBtn"><span>抽&nbsp;&nbsp;奖</span></button>
       </div>
 
       <button class="sound-toggle" id="soundToggle" type="button"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"/></svg><span class="st-txt">音效 开</span></button>
       <p class="hint">点击抽奖 · 空格开始 / 跳过 · 抽完自动弹中奖大屏</p>
+      <p class="hint">抽完点右上角「导出 data.json」，把文件上传覆盖线上仓库根目录的 data.json，首页数字即同步</p>
     </div>
   </div>
 
@@ -84,16 +89,11 @@
 </main>
 
 <div class="stage" id="stage" hidden>
-  <div class="stage-rays"></div>
-  <div class="stage-halo"></div>
-  <div class="stage-glow"></div>
-  <div class="stage-ring"></div>
-  <div class="stage-ring r2"></div>
-  <div class="stage-inner">
-    <p class="stage-eyebrow" id="stageEyebrow">正在抽取 · 家宴名额</p>
-    <div class="stage-name" id="stageName">—</div>
-    <p class="stage-sub" id="stageSub">本轮抽取 3 位 · 空格可跳过</p>
-  </div>
+  <!-- 6 秒名阵化光乱斗 → 压成竖金线 → 静默心跳 → 天裂开榜 → 金柱锁榜 -->
+  <div class="melt-ring" id="meltRing" aria-hidden="true"><i></i><b></b></div>
+  <div class="melt-vig" aria-hidden="true"></div>
+  <canvas class="stage-fx" id="stageFx" aria-hidden="true"></canvas>
+  <p class="melt-prize" id="meltPrize">「家宴名额」 · 本轮 3 位</p>
   <button class="stage-skip" id="stageSkip">跳过动画</button>
 </div>
 
@@ -104,7 +104,14 @@
   <div class="bs-vignette"></div>
   <div class="bs-dim" id="bsDim" aria-hidden="true"></div>
   <canvas class="fx-layers" id="fxLayers" aria-hidden="true"></canvas>
-  <video class="bs-dragon-video" id="bsDragonVideo" src="assets/dragon_move.mp4?v=2" muted playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
+  <div class="bs-rift-bg" id="bsRiftBg" aria-hidden="true">
+    <div class="bs-rift-bloom"></div>
+    <div class="bs-rift-gush"></div>
+    <div class="bs-rift-seam"></div>
+    <div class="bs-rift-ring r1"></div>
+    <div class="bs-rift-ring r2"></div>
+  </div>
+  <div class="bs-handoff" id="bsHandoff" aria-hidden="true" hidden></div>
   <div class="bs-stardust" id="bsStardust" aria-hidden="true"></div>
   <div class="bs-frame">
     <span class="bs-corner c1"></span><span class="bs-corner c2"></span>
@@ -141,6 +148,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="host.js?v=72"></script>
+<script src="newyear-fx.js?v=3"></script>
+<script src="host.js?v=99"></script>
 </body>
 </html>
