@@ -494,32 +494,26 @@
 
   /* ---------------- 揭晓特效预设（0–7 选什么播什么） ---------------- */
   var FX_PRESETS = [
-    { id: '0', name: '0. 命盘 · 天裂开榜', tip: '旋转命盘与蓄力弧起势，名阵化光乱斗后压成金线，静默心跳、裂天开榜，金柱锁榜。' },
-    { id: '1', name: '1. 万剑归宗', tip: '名字化剑光满屏穿刺，收束成悬空巨剑，蓄势后斩落，剑柱分射各落点；单人时六剑合围。' },
-    { id: '2', name: '2. 星陨归墟', tip: '墨蓝星图上名字化作流星互撞，被中心黑洞金环吸弯，坍缩后超新星爆发，星辉射向榜单。' },
-    { id: '3', name: '3. 金龙盘珠', tip: '名字碎成龙鳞光点，实时织成粒子金龙盘珠；收势后金龙昂首怒吼，龙息凝珠落向中奖者。' },
-    { id: '4', name: '4. 墨染金榜', tip: '金粉墨迹与墨浪翻卷，巨笔吸墨后落笔；多人挥横榜，单人画圆相，墨金飞溅成榜。' },
-    { id: '5', name: '5. 战鼓催榜', tip: '战旗猎猎、战鼓擂动，令牌化火；四记急鼓后鼓面崩裂，金光柱破鼓而出。' },
-    { id: '6', name: '6. 洪炉铸榜', tip: '名字如金属牌绕洪炉旋转，熔成金液汇入炉口；白热蓄势后倾炉浇铸，红印落定。' },
-    { id: '7', name: '7. 天机沙漏', tip: '名字化金沙聚成巨大沙漏，翻转后最后几粒沙慢动作滴落；最后一粒落定，沙漏炸裂成金环。' },
-    { id: '8', name: '8. 元旦 · 羊年七景', tip: '七景一镜到底：窗花洞→炭炉烟→墨卷→海浪→金线门→钟楼→雪原，七句四字吉语连成一支元旦长镜头。', group: 'ny' },
-    { id: '9', name: '9. 喜气洋洋', tip: '朱红剪纸窗花逐层弹开，双金羊对跃、灯笼流苏摆动、百羊剪纸跳门槛；福字旋开翻纸亮名。', group: 'ny' },
-    { id: '10', name: '10. 羊肉串香', tip: '炭火炉微距：羊肉受热变色、翻面滴油爆火星、孜然热浪翻飞、白烟拧成四字；铁签立成签牌。', group: 'ny' },
-    { id: '11', name: '11. 洋洋得意', tip: '宣纸手卷展开，水墨小羊走八字步踏出墨梅，停步抬下巴甩尾溅墨；朱印一按展开竖排金榜。', group: 'ny' },
-    { id: '12', name: '12. 扬帆起航', tip: '元旦红日跃出海面，羊角帆船鼓帆破浪；帆布鼓风、三层海浪视差、船首飞沫，金锚砸出水幕金榜。', group: 'ny' },
-    { id: '13', name: '13. 亡羊补牢', tip: '雪夜木栅缺口，小羊溜出；金针带线逐针缝合、木刺崩屑、小羊回头跳回栏；栅栏门开成金榜。', group: 'ny' },
-    { id: '14', name: '14. 为时羊晚', tip: '跨年黄铜钟楼齿轮飞转，翻页倒计时冲向 00:00:00；零点声波、玻璃裂纹、烟花红日与十二刻度射光。', group: 'ny' },
-    { id: '15', name: '15. 百羊好合', tip: '雪原群羊从四面奔来计数 1→100，碰角结伴、红绳织成同心结，百羊化作巨金羊长鸣；红绳散开挂出名牌。', group: 'ny' }
+    { id: '8', name: '8. 元旦 · 羊年七景', tip: '七景一镜到底（木轴卷景过场）：剪纸窗花→炭炉→水墨手卷→羊角帆船→雪夜栅栏→零点钟楼→百羊雪原，最后七色信物汇成七折长卷引榜。', group: 'ny' },
+    { id: '9', name: '9. 喜气洋洋', tip: '朱红剪纸窗花逐层弹开，双金羊对跃；名字写在窗格外圈走马灯红纸签上；开榜时福字双门推开，红纸榜垂落。', group: 'ny' },
+    { id: '10', name: '10. 羊肉串香', tip: '炭火炉微距：羊肉受热滴油爆火星，名字写在烟中浮字与炉前木签牌上；开榜时炉火猛蹿，铁签抬起翻面亮出成排木牌。', group: 'ny' },
+    { id: '11', name: '11. 洋洋得意', tip: '宣纸手卷展开，水墨小羊走八字步；名字只在卷面上下留白走墨流；开榜时手卷续展，毛笔写榜、朱印重重落下。', group: 'ny' },
+    { id: '12', name: '12. 扬帆起航', tip: '元旦红日跃出海面，羊角帆船鼓帆破浪；名字化作海面浮灯与浪尖金鳞字；开榜时船首劈浪，主帆分幅展开垂帆布名榜。', group: 'ny' },
+    { id: '13', name: '13. 亡羊补牢', tip: '雪夜木栅缺口，金针逐针缝补；名字是挂在栅栏上的风雪红福签；开榜时最后金线收结，三块木板翻面成金线缝边木牌。', group: 'ny' },
+    { id: '14', name: '14. 为时羊晚', tip: '黄铜钟楼齿轮飞转，倒计时冲向 00:00:00；名字写在表盘外圈黄铜翻牌上；零点钟窗光圈打开，铭牌沿表针弧线弹出。', group: 'ny' },
+    { id: '15', name: '15. 百羊好合', tip: '雪原群羊奔来 1→100，碰角结伴、红绳织成同心结；名字是羊铃红绳名签环；开榜时同心结解开，每股红绳吊起红绸名榜。', group: 'ny' }
   ];
+
   var FX_STORE_KEY = 'xiaoyu_fx_mode_v1';
   var NY_OPENER_KEY = 'xiaoyu_ny_opener_v1';
   var nyOpenerOn = true;
   var nyCtrl = null;
-  var fxModeId = '0';
+  var fxModeId = '8';
   function loadFxPref() {
     try {
       var v = localStorage.getItem(FX_STORE_KEY);
-      if (v && FX_PRESETS.some(function (p) { return p.id === v; })) fxModeId = v;
+      fxModeId = (v && FX_PRESETS.some(function (p) { return p.id === v; })) ? v : '8';
+      if (!FX_PRESETS.some(function (p) { return p.id === fxModeId; })) fxModeId = '8';
       var op = localStorage.getItem(NY_OPENER_KEY);
       if (op === '0') nyOpenerOn = false;
       else if (op === '1') nyOpenerOn = true;
@@ -545,13 +539,11 @@
     loadFxPref();
     var sel = $('fxSelect');
     if (!sel) return;
-    var legacyHtml = '', nyHtml = '';
+    var nyHtml = '';
     FX_PRESETS.forEach(function (p) {
-      var opt = '<option value="' + p.id + '">' + esc(p.name) + '</option>';
-      if (p.group === 'ny') nyHtml += opt; else legacyHtml += opt;
+      nyHtml += '<option value="' + p.id + '">' + esc(p.name) + '</option>';
     });
-    sel.innerHTML = '<optgroup label="常驻特效">' + legacyHtml + '</optgroup>' +
-      '<optgroup label="2027 元旦 · 羊年">' + nyHtml + '</optgroup>';
+    sel.innerHTML = '<optgroup label="2027 元旦 · 羊年">' + nyHtml + '</optgroup>';
     sel.value = fxModeId;
     var opEl = $('nyOpener');
     if (opEl) {
@@ -904,7 +896,8 @@
 
   function runMeltShow(prize, names, candidates, fxId) {
     var myRun = stageRunId;
-    var fxRaw = String(fxId == null ? '0' : fxId);
+    var fxRaw = String(fxId == null ? '8' : fxId);
+    if (!isNyFx(fxRaw)) fxRaw = '8';
     var st = $('stage');
     var cv = $('stageFx');
     if (!st || !cv || !names.length) { finishRound(true); return; }
@@ -5524,10 +5517,12 @@ function showBigScreen(winners, prize, opts) {
     var many = winners.length > 6;
     var n = Math.min(6, winners.length);
     /* 天裂开榜：卡片从金柱落点炸出，快速归位；节奏随人数联动，正式名单只出现这一次 */
+    var isNy = isNyFx(fxId);
     var STEP = { 1: 0.14, 2: 0.12, 3: 0.09, 4: 0.075, 5: 0.06, 6: 0.055 };
-    var step = STEP[n] || 0.09;
-    var base = melt ? 0.30 : 0.45;
-    box.className = 'bs-winners n' + n + (many ? ' many' : '') + (melt ? ' spit' : '');
+    var NY_STEP = { 8: 0.075, 9: 0.085, 10: 0.095, 11: 0.095, 12: 0.095, 13: 0.085, 14: 0.095, 15: 0.095 };
+    var step = isNy ? (NY_STEP[fxId] || 0.09) : (STEP[n] || 0.09);
+    var base = isNy ? 0.10 : (melt ? 0.30 : 0.45);
+    box.className = 'bs-winners n' + n + (many ? ' many' : '') + (melt && !isNy ? ' spit' : '');
     box.innerHTML = winners.map(function (p, i) {
       var d = (base + i * step).toFixed(3);
       var dn = displayName(p);
@@ -5550,13 +5545,14 @@ function showBigScreen(winners, prize, opts) {
     bsEl.setAttribute('data-fx', fxId);
     bsEl.style.setProperty('--bd', base.toFixed(2) + 's');
     bsEl.classList.toggle('melt-in', melt);
-    bsEl.classList.toggle('rift-in', melt);
+    bsEl.classList.toggle('rift-in', melt && !isNy);
+    bsEl.classList.toggle('ny-in', isNy);
 
     /* 天裂金榜背景：每次开屏重建动画，避免上一次的动画状态残留 */
     var riftBg = $('bsRiftBg');
     if (riftBg) {
       riftBg.classList.remove('on');
-      if (melt) {
+      if (melt && !isNy) {
         void riftBg.offsetWidth;
         riftBg.classList.add('on');
       }
@@ -5572,8 +5568,8 @@ function showBigScreen(winners, prize, opts) {
     document.body.style.overflow = 'hidden';
     beginControls();
 
-    /* 金柱落点 → 卡片落位：先隐藏动画量出每张卡最终中心，再设置从落点飞入的起始偏移 */
-    if (melt) {
+    /* 金柱落点 → 卡片落位：旧光柱特效才需要量落点飞入；羊年八套由各自主题入场动画直接落位 */
+    if (melt && !isNy) {
       var cards = box.children;
       var cardRects = [];
       var ci;
@@ -5593,14 +5589,32 @@ function showBigScreen(winners, prize, opts) {
 
     /* 暗场压到位，让金榜光门与卡片成为唯一亮点 */
     var dim = $('bsDim');
-    if (dim) dim.classList.add('on');
+    if (dim) { dim.classList.add('on'); dim.classList.toggle('ny-dim', isNy); }
     document.body.classList.add('big-open');
     seedStardust();
 
-    rainT0 = performance.now() + (base - 0.10) * 1000;
-    /* 大屏余波：一圈扩散光环 + 星屑，接住舞台裂天后的最后一口气 */
-    bset(riftAfterglow, Math.round((base - 0.12) * 1000));
-    if (melt) {
+    rainT0 = performance.now() + Math.max(0, base - 0.10) * 1000;
+    /* 大屏余波：旧光柱特效扩散一圈光环；羊年八套各自有自己的装饰与卡片入场 */
+    if (!isNy) bset(riftAfterglow, Math.round((base - 0.12) * 1000));
+    if (melt && isNy) {
+      bset(function () {
+        confettiBurst(vw * 0.5, vh * 0.48, winners.length === 1 ? 46 : 22);
+        if (fx) starBurst(fx.width * 0.5, fx.height * 0.48, winners.length === 1 ? 20 : 9);
+      }, 90);
+      winners.forEach(function (_, i) {
+        bset(function () {
+          var el = box.children[i];
+          if (el && el.getBoundingClientRect) {
+            var r = el.getBoundingClientRect();
+            var cx = r.left + r.width / 2;
+            var cy = r.top + Math.min(r.height * 0.5, 220);
+            confettiBurst(cx, cy, winners.length === 1 ? 34 : 16);
+            starBurst(cx, cy, winners.length === 1 ? 9 : 5);
+          }
+          if (soundOn) sfxTick();
+        }, Math.round((base + i * step) * 1000) + 620);
+      });
+    } else if (melt) {
       var bTargets = riftTargets && riftTargets.length ? riftTargets : [{ x: vw * 0.5, y: vh * 0.5 }];
       /* 裂缝中心与各金柱落点同时炸金屑、星芒，卡片随即从落点成形 */
       bset(function () {
@@ -5622,8 +5636,8 @@ function showBigScreen(winners, prize, opts) {
       }
     }
 
-    /* 每张卡落定的瞬间补一次星屑与轻响，和落位节奏对齐 */
-    winners.forEach(function (_, i) {
+    /* 每张卡落定的瞬间补一次星屑与轻响，和落位节奏对齐（羊年八套已在上面按自己的入场节奏补过） */
+    if (!isNy) winners.forEach(function (_, i) {
       bset(function () {
         var el = box.children[i];
         if (el && el.getBoundingClientRect) {
@@ -5643,6 +5657,7 @@ function showBigScreen(winners, prize, opts) {
     $('bigscreen').hidden = true;
     $('bigscreen').classList.remove('melt-in');
     $('bigscreen').classList.remove('rift-in');
+    $('bigscreen').classList.remove('ny-in');
     var riftBg = $('bsRiftBg');
     if (riftBg) riftBg.classList.remove('on');
     var hand = $('bsHandoff');
@@ -5657,7 +5672,7 @@ function showBigScreen(winners, prize, opts) {
     stopFx();
     stopDragon();
     var dim = $('bsDim');
-    if (dim) dim.classList.remove('on');
+    if (dim) { dim.classList.remove('on'); dim.classList.remove('ny-dim'); }
     $('bsCtrl').classList.remove('show');
     $('bsTip').classList.remove('show');
   }
