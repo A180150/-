@@ -2073,7 +2073,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
 .ny-opener-toggle input:checked::after{transform:translateX(14px);background:#ffe6ae}
 @media (max-width:720px){.ny-opener-toggle{font-size:10px;margin-bottom:6px}}
 
-.bigscreen[data-fx="8"].rift-in{background:radial-gradient(ellipse 70% 60% at 50% 34%,rgba(126,42,30,.40) 0%,rgba(48,14,12,.56) 42%,rgba(11,4,4,.98) 80%,#070202 100%)}
 .bigscreen[data-fx="9"].rift-in{background:radial-gradient(ellipse 70% 60% at 50% 36%,rgba(168,44,30,.46) 0%,rgba(74,16,12,.58) 42%,rgba(17,4,3,.98) 80%,#0a0202 100%)}
 .bigscreen[data-fx="10"].rift-in{background:radial-gradient(ellipse 68% 56% at 50% 42%,rgba(168,84,28,.34) 0%,rgba(62,29,12,.56) 42%,rgba(13,7,4,.98) 80%,#080302 100%)}
 .bigscreen[data-fx="11"].rift-in{background:radial-gradient(ellipse 68% 58% at 50% 36%,rgba(128,108,76,.30) 0%,rgba(50,40,26,.50) 44%,rgba(13,11,8,.98) 82%,#080705 100%)}
@@ -2082,7 +2081,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
 .bigscreen[data-fx="14"].rift-in{background:radial-gradient(ellipse 68% 58% at 50% 34%,rgba(82,74,112,.34) 0%,rgba(24,24,48,.58) 46%,rgba(6,7,15,.98) 82%,#03040a 100%)}
 .bigscreen[data-fx="15"].rift-in{background:radial-gradient(ellipse 72% 60% at 50% 36%,rgba(28,64,108,.38) 0%,rgba(10,20,44,.60) 46%,rgba(4,7,15,.98) 82%,#02040a 100%)}
 
-.bigscreen[data-fx="8"] .bs-rift-bloom{background:radial-gradient(ellipse 28% 46% at 50% 46%,rgba(255,226,166,.28) 0%,rgba(232,80,48,.15) 34%,rgba(120,26,18,.05) 58%,transparent 74%),radial-gradient(ellipse 66% 58% at 50% 58%,rgba(150,40,24,.14),transparent 72%)}
 .bigscreen[data-fx="9"] .bs-rift-bloom{background:radial-gradient(ellipse 30% 46% at 50% 46%,rgba(255,210,136,.30) 0%,rgba(236,66,42,.16) 34%,rgba(130,22,14,.05) 58%,transparent 74%),radial-gradient(ellipse 66% 58% at 50% 58%,rgba(160,34,20,.14),transparent 72%)}
 .bigscreen[data-fx="10"] .bs-rift-bloom{background:radial-gradient(ellipse 30% 44% at 50% 50%,rgba(255,196,120,.26) 0%,rgba(244,110,42,.14) 34%,rgba(110,44,14,.05) 58%,transparent 74%),radial-gradient(ellipse 64% 56% at 50% 58%,rgba(150,64,20,.13),transparent 72%)}
 .bigscreen[data-fx="11"] .bs-rift-bloom{background:radial-gradient(ellipse 32% 42% at 50% 48%,rgba(255,238,196,.22) 0%,rgba(198,160,96,.11) 34%,rgba(92,72,36,.04) 58%,transparent 74%),radial-gradient(ellipse 64% 58% at 50% 58%,rgba(102,80,42,.10),transparent 72%)}
@@ -2091,7 +2089,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
 .bigscreen[data-fx="14"] .bs-rift-bloom{background:radial-gradient(ellipse 28% 46% at 50% 46%,rgba(255,222,150,.26) 0%,rgba(120,116,184,.13) 34%,rgba(38,38,86,.05) 58%,transparent 74%),radial-gradient(ellipse 64% 58% at 50% 58%,rgba(30,30,74,.14),transparent 72%)}
 .bigscreen[data-fx="15"] .bs-rift-bloom{background:radial-gradient(ellipse 32% 48% at 50% 46%,rgba(255,214,142,.26) 0%,rgba(210,58,46,.13) 34%,rgba(26,56,108,.05) 58%,transparent 74%),radial-gradient(ellipse 68% 58% at 50% 58%,rgba(22,46,94,.14),transparent 72%)}
 
-.bigscreen[data-fx="8"] .bs-rift-seam::after{clip-path:polygon(50% 0%,78% 28%,66% 50%,78% 72%,50% 100%,22% 72%,34% 50%,22% 28%);background:linear-gradient(180deg,rgba(255,232,180,0),rgba(255,226,164,.7) 24%,rgba(255,248,224,.95) 50%,rgba(255,226,164,.7) 76%,rgba(255,232,180,0))}
 .bigscreen[data-fx="9"] .bs-rift-seam::after{clip-path:polygon(50% 0%,62% 22%,86% 50%,62% 78%,50% 100%,38% 78%,14% 50%,38% 22%);background:linear-gradient(180deg,rgba(255,218,150,0),rgba(255,222,160,.72) 24%,rgba(255,246,220,.96) 50%,rgba(255,216,150,.72) 76%,rgba(255,218,150,0))}
 .bigscreen[data-fx="10"] .bs-rift-seam::after{clip-path:none;width:5px;height:58%;top:18%;background:linear-gradient(180deg,rgba(255,206,130,0),rgba(255,210,132,.5) 20%,rgba(255,244,214,.9) 52%,rgba(255,196,110,.5) 82%,rgba(255,196,110,0));box-shadow:0 0 22px 6px rgba(255,130,48,.25)}
 .bigscreen[data-fx="11"] .bs-rift-seam::after{clip-path:none;width:36%;height:9px;top:13%;border-radius:50%;filter:blur(.8px);background:linear-gradient(90deg,rgba(255,236,196,0),rgba(255,242,210,.65) 24%,rgba(40,32,24,.85) 50%,rgba(255,242,210,.65) 76%,rgba(255,236,196,0))}
@@ -2105,7 +2102,7 @@ body.dragon-run .bs-star{animation-play-state:paused}
 .bigscreen[data-fx="10"] .bs-card{border-color:rgba(232,176,116,.42);box-shadow:0 0 34px rgba(224,108,40,.12),inset 0 0 28px rgba(255,200,130,.06)}
 
 /* =========================================================
-   v6.0 2027 元旦·羊年 八套大屏主题（按 data-fx 区分，不复用天裂光门那套）
+   v6.0 2027 元旦·羊年 七套大屏主题（按 data-fx 区分，不复用天裂光门那套）
    ========================================================= */
 .bigscreen.ny-in .bs-underlay{background:transparent}
 .bigscreen.ny-in .bs-rays{opacity:.26}
@@ -2353,45 +2350,7 @@ body.dragon-run .bs-star{animation-play-state:paused}
   100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
 }
 
-/* ---------- 8 元旦·羊年七景 总秀：七折长卷、七色分栏 ---------- */
-.bigscreen.ny-in[data-fx="8"]{background:radial-gradient(ellipse 78% 64% at 50% 40%,#7c2a1e 0%,#40130e 38%,#1c0706 74%,#080202 100%)}
-.bigscreen.ny-in[data-fx="8"] .bs-frame{border-color:rgba(244,208,146,.42);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 0 100px rgba(0,0,0,.6)}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor{background:
-  linear-gradient(90deg,rgba(210,70,44,.16) 0 14.28%,rgba(255,148,74,.14) 14.28% 28.56%,rgba(70,56,44,.16) 28.56% 42.84%,rgba(66,154,190,.14) 42.84% 57.12%,rgba(255,212,128,.15) 57.12% 71.4%,rgba(112,108,182,.15) 71.4% 85.68%,rgba(214,232,252,.13) 85.68% 100%),
-  linear-gradient(180deg,rgba(20,8,5,.18),rgba(20,8,5,.46))}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i{top:0;bottom:0;width:1px;background:rgba(255,220,160,.16)}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i:nth-child(1){left:14.28%}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i:nth-child(2){left:28.56%}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i:nth-child(3){left:42.84%}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i:nth-child(4){left:57.12%}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i:nth-child(5){left:71.4%}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i:nth-child(6){left:85.68%}
-.bigscreen.ny-in[data-fx="8"] .bs-ny-decor i:nth-child(n+7){display:none}
-.bigscreen.ny-in[data-fx="8"] .bs-card{
-  background:linear-gradient(176deg,#f9efd9 0%,#efdfc0 52%,#dcc49b 100%);
-  border:1px solid rgba(178,128,66,.68);border-radius:4px;
-  box-shadow:0 22px 54px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,250,236,.7),inset 0 0 36px rgba(120,82,42,.14),
-    inset 14px 0 0 -12px rgba(210,70,44,.45),inset 28px 0 0 -12px rgba(255,148,74,.42);
-  animation:nyCard8 .94s cubic-bezier(.18,1.04,.26,1) both;animation-delay:var(--d,0s);
-}
-.bigscreen.ny-in[data-fx="8"] .bs-card::before{left:6%;right:6%;top:8px;height:3px;
-  background:linear-gradient(90deg,#c8462c,#e88a44,#5c4838,#4c9ac0,#d9b06c,#7470b6,#d8e8fa)}
-.bigscreen.ny-in[data-fx="8"] .bs-card::after{background:radial-gradient(110% 88% at 50% 0%,rgba(255,250,236,.5),transparent 68%),repeating-linear-gradient(90deg,transparent 0 31px,rgba(120,86,44,.10) 31px 32px)}
-.bigscreen.ny-in[data-fx="8"] .bs-name{
-  background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;
-  -webkit-text-fill-color:#3c1a13!important;color:#3c1a13!important;
-  text-shadow:0 1px 0 rgba(255,248,232,.7);
-  animation-delay:calc(var(--d,0s) + .38s);
-}
-.bigscreen.ny-in[data-fx="8"] .bs-stamp{background:linear-gradient(145deg,#bd3a26,#7c2016 62%,#4e120d);border-color:rgba(255,224,170,.5)}
-.bigscreen.ny-in[data-fx="8"] .bs-no{color:rgba(84,52,28,.78)}
-.bigscreen.ny-in[data-fx="8"] .bs-sheen{background-image:linear-gradient(104deg,transparent 34%,rgba(255,250,236,.66) 50%,transparent 66%)}
-@keyframes nyCard8{
-  0%{opacity:0;clip-path:inset(0 50% 0 50%);transform:perspective(1000px) rotateY(0deg) scale(.96)}
-  46%{opacity:1;clip-path:inset(0 0 0 0);transform:perspective(1000px) rotateY(-4deg) scale(1.02)}
-  74%{transform:perspective(1000px) rotateY(1.4deg) scale(.997)}
-  100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
-}
+/* ---------- 8 已移除：旧七景屏风样式一并清掉 ---------- */
 
 /* 羊年大屏通用：卡片、标题动画节奏与窄屏适配 */
 .bigscreen.ny-in .bs-head,.bigscreen.ny-in .bs-prize,.bigscreen.ny-in .bs-label,.bigscreen.ny-in .bs-foot{
@@ -2400,7 +2359,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
 .bigscreen.ny-in .bs-stamp{animation-duration:.46s;animation-delay:calc(var(--d,0s) + .48s)}
 .bigscreen.ny-in .bs-name{animation-duration:.78s;animation-delay:calc(var(--d,0s) + .24s)}
 .bigscreen.ny-in .bs-sheen{animation-delay:calc(var(--d,0s) + .46s)}
-.bigscreen.ny-in[data-fx="11"] .bs-name,.bigscreen.ny-in[data-fx="8"] .bs-name{animation-delay:calc(var(--d,0s) + .36s)}
 @media (max-width:720px){
   .bigscreen.ny-in[data-fx="11"] .bs-card{border-left-width:5px;border-right-width:5px}
   .bigscreen.ny-in[data-fx="14"] .bs-stamp{width:28px;height:28px;font-size:10px}
@@ -2412,7 +2370,7 @@ body.dragon-run .bs-star{animation-play-state:paused}
 }
 
 /* =========================================================
-   v7.0 羊年八套大屏名单：每套独立载体（剪纸朱榜 / 烧烤菜单 / 手卷题名 / 船票 / 驿站木牌 / 翻页时刻表 / 宴席座签 / 七折屏风）
+   v7.0 羊年七套大屏名单：每套独立载体（剪纸朱榜 / 烧烤菜单 / 手卷题名 / 船票 / 驿站木牌 / 翻页时刻表 / 宴席座签）
    ========================================================= */
 .bigscreen.ny-in .bs-winners.ny-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);width:100%}
 
@@ -2525,19 +2483,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
 .bigscreen.ny-in .ny-fx15.n1 .ny15-seat{width:min(100%,276px);min-height:clamp(196px,32vh,286px)}
 .bigscreen.ny-in .ny-fx15.n1 .bs-name{font-size:clamp(38px,5vw,62px)}
 
-/* ---------- 8 七折屏风册页：折页相连、立面微转、竖排题名 ---------- */
-.bigscreen.ny-in .bs-winners.ny-fx8{display:flex;align-items:stretch;justify-content:center;gap:0;max-width:1120px;padding:clamp(12px,2vh,22px) clamp(10px,2vw,24px);perspective:1500px}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel{flex:1 1 0;min-width:0;max-width:300px;min-height:clamp(220px,42vh,372px);padding:clamp(26px,4vh,40px) clamp(10px,1.6vw,22px) clamp(20px,3vh,30px);margin-left:-1px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;background:linear-gradient(176deg,#f9efd9 0%,#eedec0 52%,#d9c197 100%);border:1px solid rgba(178,128,66,.68);border-radius:2px;box-shadow:0 22px 50px rgba(0,0,0,.52),inset 0 0 0 1px rgba(255,250,236,.72),inset 0 0 40px rgba(120,82,42,.14);position:relative;transform-origin:50% 50%;animation:nyFold8 .86s cubic-bezier(.18,1.04,.26,1) both;animation-delay:var(--d,0s)}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel:first-child{margin-left:0}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel:nth-child(odd){transform:perspective(1300px) rotateY(8deg)}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel:nth-child(even){transform:perspective(1300px) rotateY(-8deg)}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel::before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#c8462c,#e88a44,#5c4838,#4c9ac0,#d9b06c,#7470b6,#d8e8fa)}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel::after{display:none}
-.bigscreen.ny-in .ny-fx8 .bs-name{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.14em;line-height:1.12;font-size:clamp(27px,3.2vw,44px);color:#3c1a13!important;-webkit-text-fill-color:#3c1a13!important;background:none!important;text-shadow:0 1px 0 rgba(255,248,232,.7);text-align:center;flex:1 1 auto;display:flex;align-items:center;justify-content:center}
-.bigscreen.ny-in .ny8-act{font:600 10px/1 var(--serif);letter-spacing:.26em;color:rgba(88,54,28,.72);writing-mode:vertical-rl;padding:4px 0;border-bottom:1px solid rgba(120,86,44,.28)}
-.bigscreen.ny-in .ny8-seal{align-self:flex-end;padding:6px 4px;writing-mode:vertical-rl;font:700 10px/1.1 var(--serif);color:#fff0e2;background:linear-gradient(145deg,#bd3a26,#7c2016 62%,#4e120d);border:1px solid rgba(255,224,170,.5);border-radius:2px;transform:rotate(-3deg)}
-.bigscreen.ny-in .ny-fx8.n1 .bs-card.ny8-panel{flex:0 1 min(340px,80vw);max-width:340px;min-height:clamp(250px,46vh,400px);transform:none}
-.bigscreen.ny-in .ny-fx8.n1 .bs-name{font-size:clamp(42px,5.4vw,68px)}
 
 @keyframes nyRow14{
   0%{opacity:0;transform:translateY(-10px) scaleY(.72)}
@@ -2555,11 +2500,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
   54%{opacity:1;transform:translateY(-8px) rotateX(-6deg) scale(1.025)}
   78%{transform:translateY(3px) rotateX(2deg) scale(.996)}
   100%{opacity:1;transform:none}
-}
-@keyframes nyFold8{
-  0%{opacity:0;clip-path:inset(0 50% 0 50%);filter:brightness(1.25)}
-  52%{opacity:1;clip-path:inset(0 0 0 0);filter:brightness(1.08)}
-  100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}
 }
 
 /* 窄屏适配：每套单独收拢 */
@@ -2595,13 +2535,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
   .bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat{width:calc(50% - 8px);min-height:124px;padding:16px 8px 16px}
   .bigscreen.ny-in .ny-fx15 .bs-name{font-size:clamp(20px,5.4vw,28px)}
   .bigscreen.ny-in .ny15-seal{top:20px;right:5px;font-size:8px;padding:4px 3px}
-  .bigscreen.ny-in .bs-winners.ny-fx8{padding:8px 4px;max-width:96vw}
-  .bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel{min-height:190px;padding:22px 4px 16px;gap:8px}
-  .bigscreen.ny-in .ny-fx8 .bs-name{font-size:clamp(18px,5.2vw,26px)}
-  .bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel:nth-child(odd){transform:perspective(900px) rotateY(5deg)}
-  .bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel:nth-child(even){transform:perspective(900px) rotateY(-5deg)}
-  .bigscreen.ny-in .ny8-act{font-size:8px;letter-spacing:.12em}
-  .bigscreen.ny-in .ny8-seal{font-size:8px;padding:4px 3px}
 }
 @media (prefers-reduced-motion:reduce){
   .bigscreen.ny-in .bs-winners.ny-list .bs-card{animation:none!important;opacity:1!important}
@@ -2619,7 +2552,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
 }
 
 /* v7.0 姓名竖排保持单列，不折成第二列 */
-.bigscreen.ny-in .ny-fx9 .bs-name,.bigscreen.ny-in .ny-fx11 .bs-name,.bigscreen.ny-in .ny-fx8 .bs-name{white-space:nowrap}
 .bigscreen.ny-in .ny-fx9.n1 .bs-card.ny9-col{min-height:clamp(240px,42vh,360px);max-height:none}
 .bigscreen.ny-in .ny-fx9.n1 .bs-name{font-size:clamp(24px,3vw,36px);letter-spacing:.08em}
 @media (max-width:720px){
@@ -2772,47 +2704,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
 .bigscreen.ny-in .ny-fx15.n1 .bs-card.ny15-seat.ny-long .bs-name{font-size:clamp(28px,3.9vw,46px)}
 .bigscreen.ny-in .ny-fx15.n1 .bs-card.ny15-seat.ny-xlong .bs-name{font-size:clamp(24px,3.2vw,38px)}
 
-/* ---------- 8 七折屏风：折页横匾，姓名横排 ---------- */
-.bigscreen.ny-in .bs-winners.ny-fx8{
-  display:flex;flex-flow:row wrap;align-items:stretch;justify-content:center;gap:clamp(8px,1.2vw,16px);
-  max-width:min(1080px,94vw);padding:clamp(16px,2.4vh,26px) clamp(10px,2vw,24px);perspective:none;
-}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel{
-  flex:0 1 clamp(190px,22vw,270px);width:auto;min-width:0;max-width:270px;min-height:clamp(108px,17vh,148px);
-  padding:clamp(26px,3.6vh,34px) clamp(10px,1.3vw,16px) clamp(14px,2vh,18px);margin:0;
-  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(8px,1vw,12px);
-  background:linear-gradient(176deg,#f9efd9 0%,#eedec0 52%,#d9c197 100%);
-  border:1px solid rgba(178,128,66,.68);border-radius:3px;
-  box-shadow:0 18px 42px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,250,236,.72),inset 0 0 34px rgba(120,82,42,.12);
-  position:relative;transform-origin:50% 50%;
-  animation:nyFold8 .76s cubic-bezier(.18,1.04,.26,1) both;animation-delay:var(--d,0s);
-}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel:nth-child(odd){transform:perspective(1100px) rotateY(5deg)}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel:nth-child(even){transform:perspective(1100px) rotateY(-5deg)}
-.bigscreen.ny-in .ny-fx8 .ny8-act{
-  position:absolute;left:12px;top:10px;padding:0;border:none;
-  writing-mode:horizontal-tb!important;white-space:nowrap;
-  font:600 9px/1 var(--serif);letter-spacing:.10em;color:rgba(88,54,28,.72);
-}
-.bigscreen.ny-in .ny-fx8 .bs-name{
-  flex:1 1 auto;min-width:0;display:block;padding:4px 0 0;text-align:left;white-space:nowrap;
-  writing-mode:horizontal-tb!important;text-orientation:mixed!important;
-  font-size:clamp(22px,2.6vw,34px);line-height:1.16;letter-spacing:.05em;
-  color:#3c1a13!important;-webkit-text-fill-color:#3c1a13!important;background:none!important;text-shadow:0 1px 0 rgba(255,248,232,.7);
-}
-.bigscreen.ny-in .ny-fx8 .ny8-seal{
-  position:static;flex:0 0 auto;align-self:center;margin:0;padding:5px 7px;white-space:nowrap;
-  writing-mode:horizontal-tb!important;font:700 10px/1.15 var(--serif);letter-spacing:.04em;color:#fff0e2;
-  background:linear-gradient(145deg,#bd3a26,#7c2016 62%,#4e120d);border:1px solid rgba(255,224,170,.5);border-radius:2px;transform:rotate(-2deg);
-}
-.bigscreen.ny-in .ny-fx8.n1{max-width:min(680px,90vw)}
-.bigscreen.ny-in .ny-fx8.n1 .bs-card.ny8-panel{flex:0 1 min(420px,86vw);max-width:420px;min-height:clamp(146px,24vh,196px);transform:none!important}
-.bigscreen.ny-in .ny-fx8.n1 .bs-name{font-size:clamp(34px,4.6vw,54px);text-align:center}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel.ny-long .bs-name{font-size:clamp(19px,2.3vw,29px)}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel.ny-xlong .bs-name{font-size:clamp(16px,2vw,24px);letter-spacing:.02em}
-.bigscreen.ny-in .ny-fx8.n1 .bs-card.ny8-panel.ny-long .bs-name{font-size:clamp(28px,3.9vw,46px)}
-.bigscreen.ny-in .ny-fx8.n1 .bs-card.ny8-panel.ny-xlong .bs-name{font-size:clamp(23px,3.1vw,37px)}
-
 /* ---------- 10 / 12 / 13 / 14 横排名签：只允许按“·”两行，不拆单字 ---------- */
 .bigscreen.ny-in .ny-fx10 .bs-name,
 .bigscreen.ny-in .ny-fx12 .bs-name,
@@ -2852,12 +2743,6 @@ body.dragon-run .bs-star{animation-play-state:paused}
   .bigscreen.ny-in .ny-fx15 .bs-name{font-size:clamp(20px,5.4vw,28px)}
   .bigscreen.ny-in .ny-fx15 .ny15-seal{padding:4px 6px;font-size:8px}
   .bigscreen.ny-in .ny-fx15.n1 .bs-name{font-size:clamp(25px,7vw,35px)}
-  .bigscreen.ny-in .bs-winners.ny-fx8{padding:10px 8px;gap:8px;max-width:94vw}
-  .bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel{flex:1 1 100%;max-width:none;min-height:76px;padding:20px 12px 12px;transform:none!important}
-  .bigscreen.ny-in .ny-fx8 .bs-name{font-size:clamp(20px,5.4vw,28px)}
-  .bigscreen.ny-in .ny-fx8 .ny8-seal{padding:4px 6px;font-size:8px}
-  .bigscreen.ny-in .ny-fx8.n1 .bs-name{font-size:clamp(25px,7vw,35px)}
-  .bigscreen.ny-in .ny-fx8 .ny8-act{left:10px;top:8px;font-size:8px}
   .bigscreen.ny-in .ny-fx13 .bs-card.ny13-plaque.ny-long,
   .bigscreen.ny-in .ny-fx13 .bs-card.ny13-plaque.ny-xlong{width:calc(50% - 8px)}
   .bigscreen.ny-in .ny-fx13 .bs-card.ny13-plaque.ny-long .bs-name{font-size:clamp(18px,5vw,25px)}
@@ -2865,21 +2750,372 @@ body.dragon-run .bs-star{animation-play-state:paused}
 }
 
 /* v8.1 8 七折屏风：加宽折页，长名按·换行，不与中奖印相撞 */
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel{flex:0 1 clamp(240px,30vw,330px);max-width:330px;gap:10px}
-.bigscreen.ny-in .ny-fx8 .bs-name{
   white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;
   font-size:clamp(20px,2.35vw,30px);line-height:1.17;
 }
-.bigscreen.ny-in .ny-fx8 .bs-name br{display:block}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel.ny-long .bs-name{font-size:clamp(19px,2.15vw,27px)}
-.bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel.ny-xlong .bs-name{font-size:clamp(16px,1.85vw,23px)}
-.bigscreen.ny-in .ny-fx8.n1 .bs-card.ny8-panel{flex:0 1 min(460px,86vw);max-width:460px}
-.bigscreen.ny-in .ny-fx8.n1 .bs-name{font-size:clamp(30px,4.0vw,46px)}
-.bigscreen.ny-in .ny-fx8.n1 .bs-card.ny8-panel.ny-long .bs-name{font-size:clamp(26px,3.5vw,41px)}
-.bigscreen.ny-in .ny-fx8.n1 .bs-card.ny8-panel.ny-xlong .bs-name{font-size:clamp(22px,2.9vw,34px)}
 @media (max-width:720px){
-  .bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel{flex:1 1 100%;max-width:none}
-  .bigscreen.ny-in .ny-fx8 .bs-name{font-size:clamp(20px,5.4vw,28px)}
-  .bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel.ny-long .bs-name{font-size:clamp(18px,4.9vw,25px)}
-  .bigscreen.ny-in .ny-fx8 .bs-card.ny8-panel.ny-xlong .bs-name{font-size:clamp(16px,4.3vw,22px)}
 }
+
+/* =========================================================
+   v9.0 七套羊年场景：三拍递进 + 各自名字载体 + 细节逻辑
+   ========================================================= */
+/* ---------- 1 喜气洋洋：剪纸窗签、红榜垂落 ---------- */
+.bigscreen.ny-in .bs-winners.ny-fx9{
+  background:
+    radial-gradient(circle at 18% 22%,rgba(255,222,170,.10) 0 1px,transparent 2px),
+    radial-gradient(circle at 72% 68%,rgba(255,222,170,.08) 0 1px,transparent 2px),
+    linear-gradient(180deg,rgba(148,26,19,.78),rgba(82,11,9,.92));
+  background-size: 23px 23px, 31px 31px, auto;
+  transform-origin: 50% 0;
+  animation: nyHangBoard .72s cubic-bezier(.18,1.02,.28,1) both;
+}
+.bigscreen.ny-in .ny-fx9 .bs-card.ny9-row{
+  position:relative;
+  background:
+    repeating-linear-gradient(92deg,rgba(255,216,154,.055) 0 2px,transparent 2px 17px),
+    linear-gradient(90deg,#a5231a 0%,#cc3526 55%,#971d15 100%);
+  border:1px solid rgba(255,220,154,.74);
+  box-shadow:inset 0 0 0 3px rgba(255,214,140,.10),inset 0 0 0 4px rgba(104,16,12,.42),0 12px 26px rgba(20,2,2,.4),0 0 18px rgba(255,170,100,.08);
+  animation: nyRow9 .78s cubic-bezier(.18,1.12,.28,1) both;animation-delay:var(--d,0s);
+  overflow:visible;
+}
+.bigscreen.ny-in .ny9-eave{
+  position:absolute;left:10px;right:10px;top:-17px;height:17px;pointer-events:none;
+  background:radial-gradient(circle at 8px 17px,transparent 5px,#b92b1d 5.5px 7.2px,transparent 7.8px) repeat-x;
+  background-size:16px 17px;
+  filter:drop-shadow(0 -2px 2px rgba(30,2,2,.42));
+}
+.bigscreen.ny-in .ny9-eave::after{
+  content:"";position:absolute;left:10px;right:10px;top:4px;height:1px;
+  background:rgba(255,220,150,.5);
+}
+.bigscreen.ny-in .ny9-cut{
+  flex:0 0 auto;width:clamp(13px,1.4vw,18px);height:clamp(26px,3.6vw,38px);border-radius:2px;
+  background:
+    linear-gradient(45deg,transparent 42%,#7c1711 42% 58%,transparent 58%),
+    linear-gradient(-45deg,transparent 42%,#7c1711 42% 58%,transparent 58%),
+    #f0c87e;
+  border:1px solid rgba(86,14,10,.72);
+  box-shadow:inset 0 0 0 2px rgba(255,236,190,.42);
+  opacity:.92;
+}
+.bigscreen.ny-in .ny-fx9 .ny9-cap{
+  border:1px solid rgba(255,220,156,.48);border-radius:1px;
+  box-shadow:inset 0 0 0 2px rgba(92,14,10,.34),0 2px 4px rgba(0,0,0,.22);
+  background:linear-gradient(180deg,rgba(255,218,150,.13),rgba(80,10,8,.06));
+}
+.bigscreen.ny-in .ny-fx9 .bs-card.ny9-row .bs-stamp.ny9-stamp{
+  box-shadow:inset 0 0 0 1px rgba(255,244,214,.58),0 3px 9px rgba(30,4,4,.42);
+  animation:nyStampPaste .5s cubic-bezier(.2,1.3,.3,1) both;
+  animation-delay:calc(var(--d,0s) + .46s);
+}
+.bigscreen.ny-in .ny-fx9.n1 .bs-card.ny9-row{min-height:clamp(96px,16vh,134px)}
+@keyframes nyHangBoard{
+  0%{opacity:0;transform:translateY(-26px) scaleY(.88)}
+  62%{opacity:1;transform:translateY(4px) scaleY(1.015)}
+  100%{opacity:1;transform:none}
+}
+@keyframes nyRow9{
+  0%{opacity:0;transform:translateY(-18px) rotate(-1.4deg) scale(.94);clip-path:inset(0 0 100% 0)}
+  58%{opacity:1;transform:translateY(3px) rotate(.4deg) scale(1.012);clip-path:inset(0 0 0 0)}
+  100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+}
+@keyframes nyStampPaste{
+  0%{opacity:0;transform:scale(1.7) rotate(-10deg)}
+  70%{opacity:1;transform:scale(.93) rotate(2deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+
+/* ---------- 2 羊肉串香：木菜单牌、油渍焦边、铁签翻面 ---------- */
+.bigscreen.ny-in .ny-fx10 .bs-card.ny10-row{
+  position:relative;
+  background:
+    radial-gradient(ellipse 22% 52% at 83% 42%,rgba(255,170,84,.13),transparent 72%),
+    radial-gradient(circle at 68% 74%,rgba(255,198,120,.11) 0 2px,transparent 3px),
+    repeating-linear-gradient(88deg,rgba(255,206,144,.04) 0 2px,transparent 2px 13px),
+    linear-gradient(176deg,rgba(154,92,46,.38),rgba(64,34,16,.82) 48%,rgba(30,15,8,.92));
+  border:1px solid rgba(255,192,118,.32);
+  border-left:4px solid #2c160c;
+  border-right:1px solid rgba(28,13,6,.62);
+  box-shadow:inset 2px 0 0 rgba(255,146,66,.68),inset 0 0 18px rgba(0,0,0,.42),0 10px 24px rgba(0,0,0,.32);
+  transform-origin:50% 100%;
+  animation:nyCard10 .8s cubic-bezier(.18,1.16,.28,1) both;animation-delay:var(--d,0s);
+  overflow:hidden;
+}
+.bigscreen.ny-in .ny10-oil{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 16% 34% at 74% 58%,rgba(255,178,86,.12),transparent 70%),
+    radial-gradient(ellipse 10% 22% at 91% 28%,rgba(255,206,136,.10),transparent 72%);
+  mix-blend-mode:screen;
+}
+.bigscreen.ny-in .ny10-row > *:not(.ny10-oil){position:relative;z-index:1}
+.bigscreen.ny-in .ny10-no{
+  color:#ffc57e;text-shadow:0 0 10px rgba(255,120,40,.36);
+  border-right:1px solid rgba(255,180,100,.18);
+}
+.bigscreen.ny-in .ny10-grill i{animation:nyGrillFlip 2.2s ease-in-out infinite}
+.bigscreen.ny-in .ny10-grill i:nth-child(2){animation-delay:-.5s}
+.bigscreen.ny-in .ny10-grill i:nth-child(3){animation-delay:-1.1s}
+@keyframes nyGrillFlip{
+  0%,55%,100%{transform:rotate(0) scaleY(1)}
+  60%{transform:rotate(14deg) scaleY(.72)}
+  70%{transform:rotate(-8deg) scaleY(1.04)}
+}
+@keyframes nyCard10{
+  0%{opacity:0;transform:translateY(24px) rotateX(-42deg) scale(.93)}
+  58%{opacity:1;transform:translateY(-4px) rotateX(6deg) scale(1.015)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 3 洋洋得意：手卷续写、墨迹、朱印晕开 ---------- */
+.bigscreen.ny-in .ny-fx11 .bs-card.ny11-row{
+  position:relative;overflow:visible;
+  animation:nyRow11 .55s cubic-bezier(.2,.95,.26,1) both;animation-delay:var(--d,0s);
+}
+.bigscreen.ny-in .ny11-stroke{
+  position:absolute;left:12px;right:70px;bottom:2px;height:1.5px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(32,22,14,0),rgba(34,24,16,.42) 12%,rgba(34,24,16,.18) 72%,transparent);
+  transform-origin:0 50%;animation:nyInkStroke .7s cubic-bezier(.2,.8,.25,1) both;
+  animation-delay:calc(var(--d,0s) + .05s);
+}
+.bigscreen.ny-in .ny-fx11 .bs-card.ny11-row .bs-name{
+  animation:nyBrushWrite .82s cubic-bezier(.22,.86,.24,1) both;
+  animation-delay:calc(var(--d,0s) + .07s);
+}
+.bigscreen.ny-in .ny-fx11 .ny11-seal{
+  animation:nySealStamp .58s cubic-bezier(.2,1.25,.32,1) both;
+  animation-delay:calc(var(--d,0s) + .58s);
+}
+@keyframes nyBrushWrite{
+  0%{opacity:0;clip-path:inset(0 100% 0 0);filter:blur(1.6px);transform:translateX(-6px)}
+  58%{opacity:1;filter:blur(.35px)}
+  100%{opacity:1;clip-path:inset(0 0 0 0);filter:blur(0);transform:none}
+}
+@keyframes nyInkStroke{
+  0%{opacity:0;transform:scaleX(0)}
+  100%{opacity:1;transform:scaleX(1)}
+}
+@keyframes nySealStamp{
+  0%{opacity:0;transform:scale(1.75) rotate(-16deg)}
+  60%{opacity:1;transform:scale(.9) rotate(-1deg)}
+  100%{opacity:1;transform:scale(1) rotate(-2deg)}
+}
+@keyframes nyRow11{
+  0%{opacity:0;transform:translateX(-18px)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 4 扬帆起航：帆褶滑票、浪花水印、齿孔 ---------- */
+.bigscreen.ny-in .ny-fx12 .bs-card.ny12-ticket{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 40% 60% at 78% 100%,rgba(40,118,154,.10),transparent 68%),
+    repeating-linear-gradient(90deg,transparent 0 22px,rgba(120,86,44,.07) 22px 23px),
+    linear-gradient(174deg,#fbf3df 0%,#ecdcbb 56%,#d5b988 100%);
+  animation:nyCard12 .92s cubic-bezier(.18,1.08,.26,1) both;animation-delay:var(--d,0s);
+  transform-origin:50% 0;
+}
+.bigscreen.ny-in .ny12-main{position:relative;padding-bottom:clamp(15px,2.3vh,20px)}
+.bigscreen.ny-in .ny12-seat{
+  position:absolute;right:clamp(10px,1.6vw,18px);bottom:clamp(7px,1.1vh,10px);
+  font:700 clamp(8px,.9vw,10px)/1 Georgia,serif;letter-spacing:.18em;
+  color:rgba(26,80,108,.56);padding:3px 6px;border:1px solid rgba(26,80,108,.24);border-radius:2px;
+}
+.bigscreen.ny-in .ny12-wave{
+  position:absolute;right:12%;bottom:-16%;width:clamp(90px,13vw,150px);height:clamp(50px,7vw,82px);
+  border-radius:50%;pointer-events:none;opacity:.7;
+  background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 7px,rgba(29,98,132,.13) 8px 9px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 46%,#000 82%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 46%,#000 82%,transparent 100%);
+  transform:rotate(-7deg);
+}
+.bigscreen.ny-in .ny12-stub{
+  background:
+    radial-gradient(circle at 50% 34%,rgba(255,224,160,.16),transparent 55%),
+    linear-gradient(180deg,#1d6284,#0b3149 70%,#072234);
+  border-right:2px dashed rgba(255,234,190,.72);
+}
+.bigscreen.ny-in .ny12-round{
+  animation:nySealStamp .64s cubic-bezier(.2,1.25,.32,1) both;
+  animation-delay:calc(var(--d,0s) + .56s);
+}
+@keyframes nyCard12{
+  0%{opacity:0;transform:translateY(-30px) rotateX(46deg) scale(.92) rotate(-1.5deg)}
+  58%{opacity:1;transform:translateY(4px) rotateX(-5deg) scale(1.012) rotate(.3deg)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 5 亡羊补牢：金线吊木牌、木纹、烙铁焦印 ---------- */
+.bigscreen.ny-in .ny-fx13 .bs-card.ny13-plaque{
+  overflow:visible;
+  background:
+    repeating-linear-gradient(87deg,rgba(255,220,160,.055) 0 2px,transparent 2px 15px),
+    radial-gradient(ellipse 16% 8% at 28% 38%,rgba(36,19,9,.68) 0 38%,transparent 64%),
+    linear-gradient(168deg,#724a2b 0%,#4b2e1a 52%,#301c10 100%);
+  box-shadow:inset 0 0 0 3px rgba(255,214,148,.13),inset 0 0 0 5px rgba(40,23,12,.55),inset 0 0 26px rgba(0,0,0,.42),0 24px 54px rgba(0,0,0,.64);
+  animation:nyCard13 .86s cubic-bezier(.2,1.12,.28,1) both;animation-delay:var(--d,0s);
+}
+.bigscreen.ny-in .ny13-grain{
+  position:absolute;inset:5px;pointer-events:none;border-radius:4px;
+  background:
+    repeating-linear-gradient(88deg,transparent 0 11px,rgba(255,220,160,.055) 11px 12px,transparent 12px 24px),
+    radial-gradient(ellipse 10% 5% at 70% 72%,rgba(24,12,6,.55),transparent 70%);
+  opacity:.9;
+}
+.bigscreen.ny-in .ny-fx13 .ny13-plaque > *:not(.ny13-grain):not(.ny13-rope){position:relative;z-index:1}
+.bigscreen.ny-in .ny-fx13 .ny13-plaque .bs-stamp.ny13-brand{
+  position:static;width:auto;height:auto;min-height:0;padding:5px 8px;margin:0;
+  writing-mode:horizontal-tb;display:inline-flex;align-items:center;justify-content:center;
+  font:700 clamp(10px,1vw,12px)/1.15 var(--serif);letter-spacing:.08em;
+  color:#ffd7a4;background:radial-gradient(circle at 50% 45%,#3b1b0d,#1c0c06 72%);
+  border:2px solid rgba(255,170,94,.42);border-radius:2px;
+  box-shadow:inset 0 0 8px rgba(0,0,0,.85),0 0 10px rgba(255,110,40,.18);
+  text-shadow:0 0 7px rgba(255,128,50,.5);
+  transform:rotate(-3deg);
+  animation:nyBrandStamp .55s cubic-bezier(.2,1.3,.3,1) both;animation-delay:calc(var(--d,0s) + .5s);
+}
+@keyframes nyCard13{
+  0%{opacity:0;transform:translateY(-30px) rotate(-2.6deg) scale(.94)}
+  56%{opacity:1;transform:translateY(5px) rotate(1deg) scale(1.012)}
+  100%{opacity:1;transform:none}
+}
+@keyframes nyBrandStamp{
+  0%{opacity:0;transform:scale(1.8) rotate(-12deg)}
+  65%{opacity:1;transform:scale(.92) rotate(-1deg)}
+  100%{opacity:1;transform:scale(1) rotate(-3deg)}
+}
+
+/* ---------- 6 为时羊晚：零点翻牌、回弹、表针停秒 ---------- */
+.bigscreen.ny-in .ny-fx14 .bs-card.ny14-row{
+  background:
+    linear-gradient(180deg,rgba(58,54,110,.18),rgba(5,5,14,.76)),
+    rgba(5,5,14,.74);
+  box-shadow:inset 0 0 0 1px rgba(230,194,124,.1),inset 0 0 18px rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.35);
+  animation:nyRow14 .62s cubic-bezier(.2,1.08,.3,1) both;animation-delay:var(--d,0s);
+  overflow:hidden;
+}
+.bigscreen.ny-in .ny-fx14 .ny14-char{
+  background:
+    linear-gradient(180deg,rgba(255,236,190,.16),transparent 44%),
+    linear-gradient(180deg,#2a2848 0%,#21203a 49%,#0c0c1a 51%,#17162c 100%);
+  animation:nyFlap .66s cubic-bezier(.2,1.22,.3,1) both;
+  animation-delay:calc(var(--d,0s) + .10s + var(--ci,0) * .062s);
+  backface-visibility:hidden;
+}
+.bigscreen.ny-in .ny14-char::before{
+  content:"";position:absolute;inset:2px;border-radius:2px;pointer-events:none;
+  border-top:1px solid rgba(255,240,204,.18);
+  border-bottom:1px solid rgba(0,0,0,.5);
+}
+@keyframes nyRow14{
+  0%{opacity:0;transform:translateY(12px) scale(.97)}
+  58%{opacity:1;transform:translateY(-2px) scale(1.01)}
+  100%{opacity:1;transform:none}
+}
+@keyframes nyFlap{
+  0%{opacity:0;transform:rotateX(-88deg) scaleY(.72)}
+  58%{opacity:1;transform:rotateX(12deg) scaleY(1.05)}
+  78%{transform:rotateX(-4deg) scaleY(.985)}
+  100%{opacity:1;transform:rotateX(0) scaleY(1)}
+}
+
+/* ---------- 7 百羊好合：红绳吊席卡、折边展开、不落单 ---------- */
+.bigscreen.ny-in .bs-winners.ny-fx15{
+  display:flex;flex-flow:row wrap;align-items:stretch;justify-content:center;
+  gap:clamp(12px,2vw,24px);max-width:min(1120px,94vw);
+  padding:clamp(32px,4.6vh,48px) clamp(14px,2.8vw,34px) clamp(26px,4vh,40px);
+}
+.bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat{
+  position:relative;overflow:visible;
+  background:
+    repeating-linear-gradient(92deg,rgba(255,224,164,.05) 0 2px,transparent 2px 18px),
+    radial-gradient(ellipse 70% 44% at 50% 0,rgba(255,180,120,.12),transparent 62%),
+    linear-gradient(172deg,#c63525 0%,#982018 56%,#6e130e 100%);
+  animation:nySeat15 .86s cubic-bezier(.18,1.1,.28,1) both;animation-delay:var(--d,0s);
+  transform-origin:50% 0;
+}
+.bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat::before{
+  display:block;content:"";position:absolute;left:50%;top:calc(-1 * clamp(13px,2vh,19px));
+  width:2px;height:clamp(13px,2vh,19px);transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(255,214,146,.42),rgba(255,214,146,.92));
+  box-shadow:0 0 6px rgba(255,196,110,.42);pointer-events:none;
+}
+.bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat::after{
+  display:block;content:"";position:absolute;left:50%;top:calc(-1 * clamp(17px,2.5vh,23px));
+  width:clamp(11px,1.2vw,15px);height:clamp(9px,1vw,12px);transform:translateX(-50%) rotate(45deg);
+  background:linear-gradient(135deg,#e24a36,#9c2117);border:1px solid rgba(255,220,156,.66);
+  border-radius:2px;box-shadow:0 2px 5px rgba(0,0,0,.4);pointer-events:none;
+}
+.bigscreen.ny-in .ny-fx15 .ny15-fold{height:15%;z-index:2}
+.bigscreen.ny-in .ny-fx15 .ny15-seat > *:not(.ny15-fold){position:relative;z-index:1}
+.bigscreen.ny-in .ny-fx15.n2 .ny15-seat{width:clamp(230px,34vw,340px)}
+.bigscreen.ny-in .ny-fx15.n3 .ny15-seat{width:clamp(210px,27vw,330px)}
+.bigscreen.ny-in .ny-fx15.n4 .ny15-seat{width:calc(50% - clamp(6px,1vw,12px))}
+.bigscreen.ny-in .ny-fx15.n5 .ny15-seat{width:calc(33.333% - clamp(8px,1.34vw,16px))}
+.bigscreen.ny-in .ny-fx15.n6 .ny15-seat{width:calc(33.333% - clamp(8px,1.34vw,16px))}
+@keyframes nySeat15{
+  0%{opacity:0;transform:translateY(-28px) rotateX(-24deg) scale(.92)}
+  58%{opacity:1;transform:translateY(4px) rotateX(5deg) scale(1.012)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 手机窄屏：细节不挡字 ---------- */
+@media (max-width:720px){
+  .bigscreen.ny-in .ny9-eave{display:none}
+  .bigscreen.ny-in .ny9-cut{display:none}
+  .bigscreen.ny-in .ny-fx9 .bs-card.ny9-row{animation-name:nyRow9m}
+  .bigscreen.ny-in .ny-fx15.n2 .ny15-seat,
+  .bigscreen.ny-in .ny-fx15.n3 .ny15-seat,
+  .bigscreen.ny-in .ny-fx15.n4 .ny15-seat,
+  .bigscreen.ny-in .ny-fx15.n5 .ny15-seat,
+  .bigscreen.ny-in .ny-fx15.n6 .ny15-seat{width:100%}
+}
+@keyframes nyRow9m{
+  0%{opacity:0;transform:translateY(12px) scale(.97)}
+  100%{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .bigscreen.ny-in .ny-fx9 .bs-card.ny9-row,
+  .bigscreen.ny-in .ny-fx10 .bs-card.ny10-row,
+  .bigscreen.ny-in .ny-fx11 .bs-card.ny11-row,
+  .bigscreen.ny-in .ny-fx12 .bs-card.ny12-ticket,
+  .bigscreen.ny-in .ny-fx13 .bs-card.ny13-plaque,
+  .bigscreen.ny-in .ny-fx14 .bs-card.ny14-row,
+  .bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat{animation:none!important;opacity:1!important;transform:none!important}
+  .bigscreen.ny-in .ny-fx11 .bs-card.ny11-row .bs-name,
+  .bigscreen.ny-in .ny-fx11 .ny11-seal,
+  .bigscreen.ny-in .ny-fx14 .ny14-char,
+  .bigscreen.ny-in .ny-fx9 .bs-card.ny9-row .bs-stamp.ny9-stamp,
+  .bigscreen.ny-in .ny-fx12 .ny12-round,
+  .bigscreen.ny-in .ny-fx13 .ny13-brand{animation:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
+  .bigscreen.ny-in .ny10-grill i{animation:none!important}
+}
+
+/* v9.1 长名两行：第一行含“·”整体不拆，避免点号被换行甩到第二行行首 */
+.bigscreen.ny-in .bs-name .ny-line1{display:inline-block;white-space:nowrap}
+.bigscreen.ny-in .ny-fx14 .ny14-char{animation-duration:.58s;animation-delay:calc(var(--d,0s) + .05s + var(--ci,0) * .04s)}
+
+/* v9.2 翻牌长名两行：第一行带“·”，第二行另起；长名收字号；席签印章避开姓名 */
+.bigscreen.ny-in .ny-fx14 .ny14-cells{row-gap:4px}
+.bigscreen.ny-in .ny-fx14 .ny14-br{flex:0 0 100%;width:100%;height:0;display:block;font-style:normal}
+.bigscreen.ny-in .ny-fx14 .bs-card.ny14-row.ny-long .ny14-char{min-width:clamp(26px,3.4vw,46px);height:clamp(36px,5.4vh,54px);padding:0 clamp(4px,.6vw,8px);font-size:clamp(18px,2.45vw,33px)}
+.bigscreen.ny-in .ny-fx14 .bs-card.ny14-row.ny-long .ny14-char.dot{min-width:14px;padding:0 1px}
+.bigscreen.ny-in .ny-fx14 .bs-card.ny14-row.ny-xlong .ny14-char{min-width:clamp(22px,2.8vw,38px);height:clamp(32px,4.8vh,48px);font-size:clamp(16px,2.1vw,28px)}
+.bigscreen.ny-in .ny-fx14 .bs-card.ny14-row.ny-xlong .ny14-char.dot{min-width:12px;padding:0 1px}
+.bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat{padding:34px clamp(10px,1.4vw,18px) 16px!important;gap:4px;justify-content:center}
+.bigscreen.ny-in .ny-fx15 .ny15-plate{margin-top:0}
+.bigscreen.ny-in .ny-fx15 .bs-name{font-size:clamp(20px,2.25vw,32px)!important;line-height:1.16;letter-spacing:.04em;max-width:100%}
+.bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat.ny-long .bs-name{font-size:clamp(18px,2.0vw,28px)!important}
+.bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat.ny-xlong .bs-name{font-size:clamp(16px,1.8vw,25px)!important}
+.bigscreen.ny-in .ny-fx15 .ny15-seal{top:6px;right:8px;padding:3px 5px;writing-mode:horizontal-tb;font-size:8px;line-height:1;letter-spacing:.08em;border-radius:2px}
+.bigscreen.ny-in .ny-fx15.n1 .bs-name{font-size:clamp(34px,4.8vw,58px)!important}
+.bigscreen.ny-in .ny-fx15.n1 .ny15-seat{padding-top:42px!important}
+@media (max-width:720px){
+  .bigscreen.ny-in .ny-fx15 .bs-card.ny15-seat{padding:28px 10px 12px!important}
+  .bigscreen.ny-in .ny-fx15 .bs-name{font-size:clamp(20px,5.2vw,28px)!important}
+  .bigscreen.ny-in .ny-fx14 .bs-card.ny14-row.ny-long .ny14-char{min-width:26px;height:36px;font-size:18px}
+  .bigscreen.ny-in .ny-fx14 .ny14-cells{gap:3px}
+}
+
+.bigscreen.ny-in .ny-fx15.n1{max-width:min(680px,90vw)}
