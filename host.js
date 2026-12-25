@@ -5502,57 +5502,59 @@
   }
 
   /* ---------------- 中奖大屏 ---------------- */
-/* 羊年大屏名单：八套各自的名单位载体，不再共用卡片墙 */
+/* 羊年大屏名单：八套各自载体，姓名一律横排，长名自动收字号、按“·”最多两行 */
 var NY_CN = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾'];
+function nySizeCls(dn) {
+  var l = Array.from ? Array.from(dn).length : dn.length;
+  return l > 12 ? ' ny-xlong' : (l > 8 ? ' ny-long' : '');
+}
 function nyWinnersHTML(winners, fxId, n, many, base, step) {
   return winners.map(function (p, i) {
     var d = (base + i * step).toFixed(3);
     var dn = displayName(p);
     var safe = esc(dn);
-    var brk = safe;
-    if ((fxId === '10' || fxId === '12' || fxId === '13' || fxId === '15') && n >= 3 && dn.indexOf('·') > -1 && dn.length > 7) {
-      brk = safe.replace('·', '<br>');
-    }
+    var sz = nySizeCls(dn);
+    var two = (dn.indexOf('·') > -1 && dn.length > 7) ? safe.replace('·', '·<br>') : safe;
     var no = pad(i + 1), cn = NY_CN[i] || String(i + 1);
     if (fxId === '9') {
-      return '<div class="bs-card ny9-col" style="--d:' + d + 's">' +
+      return '<div class="bs-card ny9-row' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny9-cap">第' + cn + '位</span>' +
         '<span class="bs-name">' + safe + '</span>' +
-        '<span class="bs-stamp">中<br>奖</span>' +
+        '<span class="bs-stamp ny9-stamp">中奖</span>' +
         '</div>';
     }
     if (fxId === '10') {
-      return '<div class="bs-card ny10-row" style="--d:' + d + 's">' +
+      return '<div class="bs-card ny10-row' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny10-no">' + no + '</span>' +
         '<span class="ny10-grill" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<span class="bs-name">' + brk + '</span>' +
+        '<span class="bs-name">' + two + '</span>' +
         '<span class="ny10-dots" aria-hidden="true"></span>' +
         '<span class="bs-stamp ny10-stamp">中奖</span>' +
         '</div>';
     }
     if (fxId === '11') {
-      return '<div class="bs-card ny11-col" style="--d:' + d + 's">' +
-        '<span class="ny11-seal">中奖</span>' +
+      return '<div class="bs-card ny11-row' + sz + '" style="--d:' + d + 's">' +
+        '<span class="ny11-no">题名 · ' + no + '</span>' +
         '<span class="bs-name">' + safe + '</span>' +
-        '<span class="bs-no">题名 · ' + no + '</span>' +
+        '<span class="ny11-seal">中奖</span>' +
         '</div>';
     }
     if (fxId === '12') {
-      return '<div class="bs-card ny12-ticket" style="--d:' + d + 's">' +
+      return '<div class="bs-card ny12-ticket' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny12-stub"><i>丁未</i><b>' + no + '</b></span>' +
         '<span class="ny12-main">' +
           '<span class="ny12-route">2027 · 元旦号 · 家宴专列</span>' +
-          '<span class="bs-name">' + brk + '</span>' +
+          '<span class="bs-name">' + two + '</span>' +
           '<span class="ny12-route ny12-route2">凭票入席 · 对号入座</span>' +
         '</span>' +
         '<span class="ny12-round">中<br>奖</span>' +
         '</div>';
     }
     if (fxId === '13') {
-      return '<div class="bs-card ny13-plaque' + (i % 2 ? ' alt' : '') + '" style="--d:' + d + 's">' +
+      return '<div class="bs-card ny13-plaque' + (i % 2 ? ' alt' : '') + sz + '" style="--d:' + d + 's">' +
         '<span class="ny13-rope" aria-hidden="true"></span>' +
         '<span class="bs-no">NO.' + no + '</span>' +
-        '<span class="bs-name">' + brk + '</span>' +
+        '<span class="bs-name">' + two + '</span>' +
         '<span class="bs-stamp">中奖</span>' +
         '</div>';
     }
@@ -5562,26 +5564,26 @@ function nyWinnersHTML(winners, fxId, n, many, base, step) {
         var isDot = ch === '·';
         return '<span class="ny14-char' + (isDot ? ' dot' : '') + '" style="--ci:' + k + '">' + esc(ch) + '</span>';
       }).join('');
-      return '<div class="bs-card ny14-row" style="--d:' + d + 's">' +
+      return '<div class="bs-card ny14-row' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny14-no">' + no + '</span>' +
         '<span class="ny14-cells">' + cells + '</span>' +
         '<span class="ny14-status">中奖</span>' +
         '</div>';
     }
     if (fxId === '15') {
-      return '<div class="bs-card ny15-seat" style="--d:' + d + 's">' +
+      return '<div class="bs-card ny15-seat' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny15-fold" aria-hidden="true"></span>' +
         '<span class="ny15-plate">席签 · ' + no + '</span>' +
-        '<span class="bs-name">' + brk + '</span>' +
+        '<span class="bs-name">' + two + '</span>' +
         '<span class="ny15-seal">中奖</span>' +
         '</div>';
     }
-    /* 8 七折屏风 */
+    /* 8 七折屏风：每折一块横匾 */
     var acts = ['第一折', '第二折', '第三折', '第四折', '第五折', '第六折'];
-    return '<div class="bs-card ny8-panel" style="--d:' + d + 's">' +
+    return '<div class="bs-card ny8-panel' + sz + '" style="--d:' + d + 's">' +
       '<span class="ny8-act">' + (acts[i] || ('第' + cn + '折')) + '</span>' +
-      '<span class="bs-name">' + safe + '</span>' +
-      '<span class="ny8-seal">中<br>奖</span>' +
+      '<span class="bs-name">' + two + '</span>' +
+      '<span class="ny8-seal">中奖</span>' +
       '</div>';
   }).join('');
 }
@@ -5603,9 +5605,9 @@ function showBigScreen(winners, prize, opts) {
     /* 天裂开榜：卡片从金柱落点炸出，快速归位；节奏随人数联动，正式名单只出现这一次 */
     var isNy = isNyFx(fxId);
     var STEP = { 1: 0.14, 2: 0.12, 3: 0.09, 4: 0.075, 5: 0.06, 6: 0.055 };
-    var NY_STEP = { 8: 0.075, 9: 0.085, 10: 0.095, 11: 0.095, 12: 0.095, 13: 0.085, 14: 0.095, 15: 0.095 };
+    var NY_STEP = { 8: 0.065, 9: 0.070, 10: 0.075, 11: 0.075, 12: 0.075, 13: 0.070, 14: 0.075, 15: 0.075 };
     var step = isNy ? (NY_STEP[fxId] || 0.09) : (STEP[n] || 0.09);
-    var base = isNy ? 0.10 : (melt ? 0.30 : 0.45);
+    var base = isNy ? 0.08 : (melt ? 0.30 : 0.45);
     box.className = 'bs-winners n' + n + (many ? ' many' : '') + (melt && !isNy ? ' spit' : '') + (isNy ? ' ny-list ny-fx' + fxId : '');
     if (isNy) {
       box.innerHTML = nyWinnersHTML(winners, fxId, n, many, base, step);
