@@ -202,6 +202,41 @@
     sfxTone(660, 0.2, 'sine', 0.035, 0.06);
   }
 
+  /* 羊年揭榜仪式：姓名成形、落章、收束三组独立材质音 */
+  function sfxNyName(fxId) {
+    if (!soundOn) return;
+    if (fxId === '11') sfxSweep(240, 560, 0.24, 'sine', 0.020);
+    else if (fxId === '14') { sfxTone(640, 0.028, 'square', 0.018); sfxTone(760, 0.028, 'square', 0.016, 0.055); sfxTone(900, 0.028, 'square', 0.014, 0.11); }
+    else if (fxId === '10') sfxSweep(100, 260, 0.24, 'sawtooth', 0.014);
+    else if (fxId === '12') sfxSweep(880, 1400, 0.18, 'triangle', 0.022);
+    else if (fxId === '13') sfxSweep(320, 200, 0.22, 'triangle', 0.020);
+    else if (fxId === '15') sfxSweep(560, 980, 0.24, 'sine', 0.020);
+    else sfxSweep(900, 1500, 0.18, 'triangle', 0.022);
+  }
+  function sfxNySeal(fxId, heavy) {
+    if (!soundOn) return;
+    var v = heavy ? 1 : 0.82;
+    sfxTone(fxId === '14' ? 88 : 96, 0.22, 'sine', 0.10 * v);
+    sfxTone(196, 0.14, 'triangle', 0.045 * v, 0.012);
+    if (fxId === '9') sfxSweep(1400, 520, 0.10, 'triangle', 0.030);
+    else if (fxId === '10') { sfxSweep(110, 240, 0.12, 'sawtooth', 0.026); sfxTone(1900, 0.03, 'square', 0.020, 0.03); sfxTone(2400, 0.03, 'square', 0.016, 0.08); }
+    else if (fxId === '11') sfxSweep(300, 120, 0.09, 'sine', 0.026);
+    else if (fxId === '12') { sfxTone(1100, 0.035, 'square', 0.030); sfxTone(420, 0.08, 'triangle', 0.030, 0.02); }
+    else if (fxId === '13') sfxSweep(240, 130, 0.12, 'triangle', 0.030);
+    else if (fxId === '14') { sfxTone(1180, 0.035, 'square', 0.030); if (heavy) sfxTone(523.25, 0.45, 'sine', 0.040, 0.03); }
+    else if (fxId === '15') { sfxTone(1046.5, 0.18, 'sine', 0.030, 0.02); sfxSweep(520, 760, 0.12, 'triangle', 0.026); }
+  }
+  function sfxNyFinale(fxId) {
+    if (!soundOn) return;
+    if (fxId === '9') { sfxTone(783.99, 0.40, 'triangle', 0.040); sfxTone(1046.5, 0.40, 'sine', 0.030, 0.08); sfxTone(1318.5, 0.50, 'sine', 0.025, 0.16); }
+    else if (fxId === '10') sfxSweep(260, 140, 0.40, 'sawtooth', 0.025);
+    else if (fxId === '11') { sfxTone(392, 0.50, 'sine', 0.040); sfxTone(523.25, 0.50, 'sine', 0.030, 0.08); }
+    else if (fxId === '12') { sfxSweep(180, 108, 0.55, 'triangle', 0.032); sfxTone(523.25, 0.40, 'sine', 0.025, 0.08); }
+    else if (fxId === '13') { sfxTone(196, 0.16, 'triangle', 0.040); sfxTone(147, 0.18, 'triangle', 0.035, 0.09); }
+    else if (fxId === '14') { sfxTone(523.25, 0.80, 'sine', 0.050); sfxTone(261.6, 0.70, 'sine', 0.045, 0.02); sfxTone(78, 0.50, 'sine', 0.050); }
+    else if (fxId === '15') { sfxTone(659.25, 0.35, 'triangle', 0.035); sfxTone(987.77, 0.50, 'sine', 0.030, 0.08); sfxTone(1318.5, 0.45, 'sine', 0.024, 0.18); }
+  }
+
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text).then(function () { return true; })
@@ -5508,6 +5543,20 @@ function nySizeCls(dn) {
   var l = Array.from ? Array.from(dn).length : dn.length;
   return l > 12 ? ' ny-xlong' : (l > 8 ? ' ny-long' : '');
 }
+function nyBitsHTML() {
+  return '<span class="ny-bits" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+}
+function nyInkNameHTML(dn, brk) {
+  var chars = Array.from ? Array.from(dn) : dn.split('');
+  var out = '', ci = 0;
+  for (var i = 0; i < chars.length; i++) {
+    if (i === brk) out += '<br>';
+    var ch = chars[i];
+    out += '<span class="ny-ch' + (ch === '·' ? ' dot' : '') + '" style="--ci:' + ci + '">' + esc(ch) + '</span>';
+    ci++;
+  }
+  return out;
+}
 function nyWinnersHTML(winners, fxId, n, many, base, step) {
   return winners.map(function (p, i) {
     var d = (base + i * step).toFixed(3);
@@ -5518,13 +5567,16 @@ function nyWinnersHTML(winners, fxId, n, many, base, step) {
     var dotIdx = safe.indexOf('·');
     if (dotIdx > -1 && dn.length > 7) two = '<span class="ny-line1">' + safe.slice(0, dotIdx + 1) + '</span><br>' + safe.slice(dotIdx + 1);
     var no = pad(i + 1), cn = NY_CN[i] || String(i + 1);
+    var longBreak = (dn.indexOf('·') > -1 && dn.length > 7) ? dn.indexOf('·') + 1 : -1;
     if (fxId === '9') {
       return '<div class="bs-card ny9-row' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny9-eave" aria-hidden="true"></span>' +
         '<span class="ny9-cap">第' + cn + '位</span>' +
         '<span class="ny9-cut" aria-hidden="true"></span>' +
+        '<span class="ny-slot">待 揭</span>' +
         '<span class="bs-name">' + two + '</span>' +
         '<span class="bs-stamp ny9-stamp">中奖</span>' +
+        nyBitsHTML() +
         '</div>';
     }
     if (fxId === '10') {
@@ -5532,30 +5584,38 @@ function nyWinnersHTML(winners, fxId, n, many, base, step) {
         '<span class="ny10-oil" aria-hidden="true"></span>' +
         '<span class="ny10-no">' + no + '</span>' +
         '<span class="ny10-grill" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<span class="ny-slot">待 揭</span>' +
         '<span class="bs-name">' + two + '</span>' +
         '<span class="ny10-dots" aria-hidden="true"></span>' +
         '<span class="bs-stamp ny10-stamp">中奖</span>' +
+        nyBitsHTML() +
         '</div>';
     }
     if (fxId === '11') {
       return '<div class="bs-card ny11-row' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny11-stroke" aria-hidden="true"></span>' +
         '<span class="ny11-no">题名 · ' + no + '</span>' +
-        '<span class="bs-name">' + two + '</span>' +
+        '<span class="ny-slot">待 题</span>' +
+        '<span class="bs-name">' + nyInkNameHTML(dn, longBreak) + '</span>' +
+        '<span class="ny11-drop" aria-hidden="true"></span>' +
         '<span class="ny11-seal">中奖</span>' +
+        nyBitsHTML() +
         '</div>';
     }
     if (fxId === '12') {
       return '<div class="bs-card ny12-ticket' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny12-stub"><i>丁未</i><b>' + no + '</b></span>' +
         '<span class="ny12-main">' +
+          '<span class="ny12-punch" aria-hidden="true"></span>' +
           '<span class="ny12-route">2027 · 元旦号 · 羊角帆船</span>' +
+          '<span class="ny-slot">待 检</span>' +
           '<span class="bs-name">' + two + '</span>' +
           '<span class="ny12-route ny12-route2">凭票入席 · 对号入座</span>' +
           '<span class="ny12-seat">SEAT ' + no + '</span>' +
           '<span class="ny12-wave" aria-hidden="true"></span>' +
         '</span>' +
         '<span class="ny12-round">中<br>奖</span>' +
+        nyBitsHTML() +
         '</div>';
     }
     if (fxId === '13') {
@@ -5563,8 +5623,10 @@ function nyWinnersHTML(winners, fxId, n, many, base, step) {
         '<span class="ny13-rope" aria-hidden="true"></span>' +
         '<span class="ny13-grain" aria-hidden="true"></span>' +
         '<span class="bs-no">NO.' + no + '</span>' +
+        '<span class="ny-slot">待 刻</span>' +
         '<span class="bs-name">' + two + '</span>' +
         '<span class="bs-stamp ny13-brand">中奖</span>' +
+        nyBitsHTML() +
         '</div>';
     }
     if (fxId === '14') {
@@ -5581,14 +5643,17 @@ function nyWinnersHTML(winners, fxId, n, many, base, step) {
         '<span class="ny14-no">' + no + '</span>' +
         '<span class="ny14-cells">' + cells + '</span>' +
         '<span class="ny14-status">中奖</span>' +
+        nyBitsHTML() +
         '</div>';
     }
     if (fxId === '15') {
       return '<div class="bs-card ny15-seat' + sz + '" style="--d:' + d + 's">' +
         '<span class="ny15-fold" aria-hidden="true"></span>' +
         '<span class="ny15-plate">席签 · ' + no + '</span>' +
+        '<span class="ny-slot">待 绣</span>' +
         '<span class="bs-name">' + two + '</span>' +
         '<span class="ny15-seal">中奖</span>' +
+        nyBitsHTML() +
         '</div>';
     }
     return '';
@@ -5598,7 +5663,10 @@ function showBigScreen(winners, prize, opts) {
     clearAllBigTimers();
     var melt = !!(opts && opts.melt);
     var fxId = (opts && opts.fx != null) ? String(opts.fx) : '0';
-    sfxWin();
+    var isNy = isNyFx(fxId);
+    var reduceMotion = false;
+    try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduceMotion = false; }
+    if (!isNy) sfxWin();
     $('bsPrize').textContent = prize;
     $('bsDate').textContent = fmtDate(Date.now());
     $('bsLabel').textContent = '恭 喜 中 奖 · ' + winners.length + ' 位';
@@ -5609,7 +5677,6 @@ function showBigScreen(winners, prize, opts) {
     var many = winners.length > 6;
     var n = Math.min(6, winners.length);
     /* 天裂开榜：卡片从金柱落点炸出，快速归位；节奏随人数联动，正式名单只出现这一次 */
-    var isNy = isNyFx(fxId);
     var STEP = { 1: 0.14, 2: 0.12, 3: 0.09, 4: 0.075, 5: 0.06, 6: 0.055 };
     var NY_STEP = { 9: 0.070, 10: 0.072, 11: 0.074, 12: 0.072, 13: 0.070, 14: 0.074, 15: 0.074 };
     var step = isNy ? (NY_STEP[fxId] || 0.09) : (STEP[n] || 0.09);
@@ -5640,9 +5707,16 @@ function showBigScreen(winners, prize, opts) {
     var bsEl = $('bigscreen');
     bsEl.setAttribute('data-fx', fxId);
     bsEl.style.setProperty('--bd', base.toFixed(2) + 's');
+    bsEl.classList.remove('ny-v10', 'ny-finale', 'ny-single', 'ny-skip');
     bsEl.classList.toggle('melt-in', melt);
     bsEl.classList.toggle('rift-in', melt && !isNy);
     bsEl.classList.toggle('ny-in', isNy);
+    if (isNy) {
+      bsEl.classList.add('ny-v10');
+      if (winners.length === 1) bsEl.classList.add('ny-single');
+      if (!melt || reduceMotion) bsEl.classList.add('ny-skip');
+      void bsEl.offsetWidth;
+    }
 
     /* 天裂金榜背景：每次开屏重建动画，避免上一次的动画状态残留 */
     var riftBg = $('bsRiftBg');
@@ -5660,9 +5734,21 @@ function showBigScreen(winners, prize, opts) {
 
     var bsBody = document.querySelector('.bs-body');
     if (bsBody) bsBody.classList.toggle('has-many', many);
+    /* 羊年大屏：背景从舞台最后一帧里化出来，舞台压在大屏透明底后面直到新底铺满，避免闪出抽奖台页面 */
+    if (isNy && melt && !reduceMotion) {
+      var stKeep = $('stage');
+      if (stKeep) { clearTimeout(stageHideTimer); stKeep.hidden = false; stKeep.classList.remove('out'); }
+    }
     bsEl.hidden = false;
+    if (isNy && melt && !reduceMotion) {
+      clearTimeout(stageHideTimer);
+      stageHideTimer = setTimeout(function () {
+        var stDone = $('stage');
+        if (stDone) stDone.hidden = true;
+      }, 440);
+    }
     document.body.style.overflow = 'hidden';
-    beginControls();
+    if (!isNy) beginControls();
 
     /* 金柱落点 → 卡片落位：旧光柱特效才需要量落点飞入；羊年七套由各自主题入场动画直接落位 */
     if (melt && !isNy) {
@@ -5689,36 +5775,49 @@ function showBigScreen(winners, prize, opts) {
     document.body.classList.add('big-open');
     seedStardust();
 
-    rainT0 = performance.now() + Math.max(0, base - 0.10) * 1000;
+    rainT0 = isNy ? (performance.now() + 9999999) : (performance.now() + Math.max(0, base - 0.10) * 1000);
     /* 大屏余波：旧光柱特效扩散一圈光环；羊年七套各自有自己的装饰与卡片入场 */
     if (!isNy) bset(riftAfterglow, Math.round((base - 0.12) * 1000));
-    if (melt && isNy) {
-      bset(function () {
-        /* 彩纸从两侧和上方落，名单中轴与标题安全区不压字 */
-        var cy0 = vh * 0.40;
-        confettiBurst(vw * 0.20, cy0, winners.length === 1 ? 22 : 12);
-        confettiBurst(vw * 0.80, cy0, winners.length === 1 ? 22 : 12);
-        if (fx) {
-          starBurst(fx.width * 0.20, fx.height * 0.42, winners.length === 1 ? 10 : 6);
-          starBurst(fx.width * 0.80, fx.height * 0.42, winners.length === 1 ? 10 : 6);
-        }
-      }, 90);
-      winners.forEach(function (_, i) {
+    /* v10 揭榜仪式：背景承接 → 空白留拍 → 逐位成形落章 → 收束定格 */
+    if (isNy) {
+      var nySingle = winners.length === 1;
+      var nyT0 = nySingle ? 0.66 : 0.58;
+      var nyBeat = nySingle ? 1.05 : 0.40;
+      var nySlow = (fxId === '11' || fxId === '14');
+      var nySealLead = nySingle ? (nySlow ? 0.60 : 0.52) : (nySlow ? 0.33 : 0.26);
+      var nyFinalAt = nyT0 + (winners.length - 1) * nyBeat + nySealLead + 0.10;
+      if (!melt || reduceMotion) {
+        bsEl.classList.add('ny-finale');
+        beginControls();
+      } else {
+        winners.forEach(function (_, i) {
+          var at = nyT0 + i * nyBeat;
+          bset(function () {
+            var el = box.children[i];
+            if (el) el.classList.add('on');
+            sfxNyName(fxId);
+          }, Math.round(at * 1000));
+          bset(function () {
+            var el = box.children[i];
+            if (el) el.classList.add('seal');
+            sfxNySeal(fxId, nySingle || i === winners.length - 1);
+            if (fx && el && el.getBoundingClientRect) {
+              var r = el.getBoundingClientRect();
+              var gy = r.top + r.height * 0.52;
+              var gxL = Math.max(18, r.left - 14);
+              var gxR = Math.min(vw - 18, r.right + 14);
+              var nStar = nySingle ? 6 : 3;
+              starBurst(fx.width * gxL / Math.max(1, vw), fx.height * gy / Math.max(1, vh), nStar);
+              starBurst(fx.width * gxR / Math.max(1, vw), fx.height * gy / Math.max(1, vh), nStar);
+            }
+          }, Math.round((at + nySealLead) * 1000));
+        });
         bset(function () {
-          var el = box.children[i];
-          if (el && el.getBoundingClientRect) {
-            var r = el.getBoundingClientRect();
-              /* 每行只从卡片左右外侧喷，不遮姓名 */
-            var cy = r.top + r.height * 0.36;
-            var sideN = winners.length === 1 ? 12 : 6;
-            confettiBurst(r.left - 12, cy, sideN);
-            confettiBurst(r.right + 12, cy, sideN);
-            starBurst(r.left - 10, cy, winners.length === 1 ? 4 : 2);
-            starBurst(r.right + 10, cy, winners.length === 1 ? 4 : 2);
-          }
-          if (soundOn) sfxTick();
-        }, Math.round((base + i * step) * 1000) + 620);
-      });
+          bsEl.classList.add('ny-finale');
+          sfxNyFinale(fxId);
+          beginControls();
+        }, Math.round(nyFinalAt * 1000));
+      }
     } else if (melt) {
       var bTargets = riftTargets && riftTargets.length ? riftTargets : [{ x: vw * 0.5, y: vh * 0.5 }];
       /* 裂缝中心与各金柱落点同时炸金屑、星芒，卡片随即从落点成形 */
@@ -5763,6 +5862,7 @@ function showBigScreen(winners, prize, opts) {
     $('bigscreen').classList.remove('melt-in');
     $('bigscreen').classList.remove('rift-in');
     $('bigscreen').classList.remove('ny-in');
+    $('bigscreen').classList.remove('ny-v10', 'ny-finale', 'ny-single', 'ny-skip');
     var riftBg = $('bsRiftBg');
     if (riftBg) riftBg.classList.remove('on');
     var hand = $('bsHandoff');

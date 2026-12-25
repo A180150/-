@@ -3119,3 +3119,423 @@ body.dragon-run .bs-star{animation-play-state:paused}
 }
 
 .bigscreen.ny-in .ny-fx15.n1{max-width:min(680px,90vw)}
+
+
+/* =========================================================
+   v10.0 揭榜仪式：无缝承接、空白留拍、逐位成形落章、收束定格
+   ========================================================= */
+.bigscreen.ny-v10{background:transparent!important;animation:none!important;opacity:1!important}
+.bigscreen.ny-v10 .bs-underlay{opacity:0;animation:nyBgIn .38s ease-out both!important}
+.bigscreen.ny-v10[data-fx="9"] .bs-underlay{background:radial-gradient(ellipse 70% 60% at 50% 36%,rgba(168,44,30,.46) 0%,rgba(74,16,12,.58) 42%,rgba(17,4,3,.98) 80%,#0a0202 100%)}
+.bigscreen.ny-v10[data-fx="10"] .bs-underlay{background:radial-gradient(ellipse 68% 56% at 50% 42%,rgba(168,84,28,.34) 0%,rgba(62,29,12,.56) 42%,rgba(13,7,4,.98) 80%,#080302 100%)}
+.bigscreen.ny-v10[data-fx="11"] .bs-underlay{background:radial-gradient(ellipse 68% 58% at 50% 36%,rgba(128,108,76,.30) 0%,rgba(50,40,26,.50) 44%,rgba(13,11,8,.98) 82%,#080705 100%)}
+.bigscreen.ny-v10[data-fx="12"] .bs-underlay{background:radial-gradient(ellipse 74% 62% at 50% 38%,rgba(34,104,140,.42) 0%,rgba(10,38,60,.62) 46%,rgba(3,10,18,.98) 82%,#02070d 100%)}
+.bigscreen.ny-v10[data-fx="13"] .bs-underlay{background:radial-gradient(ellipse 68% 58% at 50% 38%,rgba(42,70,108,.34) 0%,rgba(12,26,44,.58) 46%,rgba(4,9,16,.98) 82%,#02050a 100%)}
+.bigscreen.ny-v10[data-fx="14"] .bs-underlay{background:radial-gradient(ellipse 68% 58% at 50% 34%,rgba(82,74,112,.34) 0%,rgba(24,24,48,.58) 46%,rgba(6,7,15,.98) 82%,#03040a 100%)}
+.bigscreen.ny-v10[data-fx="15"] .bs-underlay{background:radial-gradient(ellipse 72% 60% at 50% 36%,rgba(28,64,108,.38) 0%,rgba(10,20,44,.60) 46%,rgba(4,7,15,.98) 82%,#02040a 100%)}
+.bigscreen.ny-v10 .bs-rays{opacity:0;animation:nyBgRays .55s ease-out .06s both!important}
+.bigscreen.ny-v10 .bs-glow{opacity:0;animation:nyBgGlow .55s ease-out .06s both!important}
+.bigscreen.ny-v10 .bs-vignette{opacity:0;animation:nyBgVig .50s ease-out .04s both!important}
+.bigscreen.ny-v10 .bs-dim.on{opacity:0;animation:nyBgDim .42s ease-out both!important;transition:none}
+.bigscreen.ny-v10 .bs-ny-decor{opacity:0;animation:nyDecorIn .50s ease-out .10s both!important;transition:none}
+.bigscreen.ny-v10 .bs-frame{border-color:transparent!important;animation:nyFrameIn .36s ease-out .28s both!important}
+.bigscreen.ny-v10 .bs-head,.bigscreen.ny-v10 .bs-prize,.bigscreen.ny-v10 .bs-label,.bigscreen.ny-v10 .bs-foot{animation:nyUiIn .32s ease-out both!important}
+.bigscreen.ny-v10 .bs-head{animation-delay:.34s!important}
+.bigscreen.ny-v10 .bs-prize{animation-delay:.40s!important}
+.bigscreen.ny-v10 .bs-label{animation-delay:.44s!important}
+.bigscreen.ny-v10 .bs-foot{animation-delay:.48s!important}
+.bigscreen.ny-v10 .bs-corner,.bigscreen.ny-v10 .bs-star{opacity:0;animation:nyLineIn .34s ease-out .36s both!important}
+@keyframes nyBgIn{from{opacity:0}to{opacity:1}}
+@keyframes nyBgRays{from{opacity:0}to{opacity:.26}}
+@keyframes nyBgGlow{from{opacity:0}to{opacity:.5}}
+@keyframes nyBgVig{from{opacity:0}to{opacity:.82}}
+@keyframes nyBgDim{from{opacity:0}to{opacity:.30}}
+@keyframes nyDecorIn{from{opacity:0}to{opacity:1}}
+@keyframes nyFrameIn{
+  0%{border-color:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,0),0 0 0 rgba(0,0,0,0)}
+  100%{border-color:rgba(226,186,120,.34);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 0 120px rgba(0,0,0,.7)}
+}
+@keyframes nyUiIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes nyLineIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- 通用空白槽、落章、局部碎屑 ---------- */
+.bigscreen.ny-v10 .ny-slot{
+  position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:4!important;pointer-events:none;white-space:nowrap;
+  font:600 clamp(11px,1vw,14px)/1 var(--serif);letter-spacing:.34em;text-indent:.34em;
+  color:rgba(255,232,190,.52);opacity:.58;
+  padding:5px 11px;border:1px dashed rgba(255,226,178,.28);border-radius:2px;
+  background:rgba(12,6,4,.16);text-shadow:0 1px 4px rgba(0,0,0,.45);
+}
+.bigscreen.ny-v10 .ny-fx11 .ny-slot{color:rgba(72,46,24,.52);border-color:rgba(72,46,24,.26);background:rgba(255,246,226,.34);text-shadow:none}
+.bigscreen.ny-v10 .ny-fx12 .ny-slot{color:rgba(20,58,78,.54);border-color:rgba(20,58,78,.25);background:rgba(255,248,228,.4);text-shadow:none}
+.bigscreen.ny-v10 .bs-card.on .ny-slot{animation:nySlotOut .17s ease-out both!important}
+@keyframes nySlotOut{
+  0%{opacity:.58;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.93)}
+}
+@keyframes nyStampDown{
+  0%{opacity:0;transform:scale(1.55) rotate(-9deg)}
+  55%{opacity:1;transform:scale(.92) rotate(1.2deg)}
+  100%{opacity:1;transform:scale(1) rotate(var(--sr,0deg))}
+}
+.bigscreen.ny-v10 .ny-bits{position:absolute!important;inset:0;z-index:5!important;display:block!important;pointer-events:none;overflow:visible}
+.bigscreen.ny-v10 .ny-bits i{position:absolute;display:block;opacity:0;pointer-events:none}
+@keyframes nyBit9{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}18%{opacity:.95}100%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(.45)}}
+@keyframes nyBit10{0%{opacity:0;transform:translate(0,0) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(.18)}}
+@keyframes nyBit11{0%{opacity:0;transform:translate(0,0) scale(.4)}22%{opacity:.9}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.5)}}
+@keyframes nyBit12{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(.8)}}
+@keyframes nyBit13{0%{opacity:0;transform:translate(0,0) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(.7)}}
+@keyframes nyBit14{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.1) rotate(90deg)}}
+@keyframes nyBit15{0%{opacity:0;transform:translate(0,0) scale(.4)}22%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(.6)}}
+
+/* ---------- 9 喜气洋洋：剪纸剪出 · 红榜落定 ---------- */
+.bigscreen.ny-v10 .bs-winners.ny-fx9{animation:ny9Board .56s cubic-bezier(.16,1.02,.28,1) both!important;transform-origin:50% 0}
+@keyframes ny9Board{
+  0%{opacity:0;transform:translateY(-26px) scaleY(.90)}
+  60%{opacity:1;transform:translateY(3px) scaleY(1.012)}
+  100%{opacity:1;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx9 .bs-card.ny9-row{animation:ny9BlankIn .46s cubic-bezier(.18,1.04,.28,1) both!important;animation-delay:calc(var(--d,0s) * .5)!important;overflow:visible}
+@keyframes ny9BlankIn{
+  0%{opacity:0;transform:translateY(-16px) rotate(-1deg);clip-path:inset(0 0 100% 0)}
+  60%{opacity:1;transform:translateY(2px) rotate(.3deg);clip-path:inset(0 0 0 0)}
+  100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+}
+.bigscreen.ny-v10 .ny-fx9 .ny9-cap{opacity:.32;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx9 .ny9-cut{opacity:.2;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx9 .bs-name{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-4px);animation:none!important}
+.bigscreen.ny-v10 .ny-fx9 .bs-card.on{animation:ny9BoardNudge .30s ease-out both!important;animation-delay:0s!important}
+.bigscreen.ny-v10 .ny-fx9 .bs-card.on .bs-name{animation:ny9Cut .26s cubic-bezier(.22,.86,.24,1) both!important}
+.bigscreen.ny-v10 .ny-fx9 .bs-card:nth-child(even).on .bs-name{animation-name:ny9CutR!important}
+.bigscreen.ny-v10 .ny-single .ny-fx9 .bs-card.on .bs-name{animation-duration:.52s!important}
+.bigscreen.ny-v10 .ny-fx9 .bs-card.on .ny9-cap,.bigscreen.ny-v10 .ny-fx9 .bs-card.on .ny9-cut{opacity:1}
+@keyframes ny9Cut{
+  0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-5px)}
+  28%{opacity:1}
+  100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+}
+@keyframes ny9CutR{
+  0%{opacity:0;clip-path:inset(0 0 0 100%);transform:translateX(5px)}
+  28%{opacity:1}
+  100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+}
+@keyframes ny9BoardNudge{0%{transform:translateY(0)}45%{transform:translateY(-1.5px)}100%{transform:none}}
+.bigscreen.ny-v10 .ny-fx9 .bs-stamp.ny9-stamp{opacity:0;animation:none!important;transform:scale(1.5) rotate(-9deg)}
+.bigscreen.ny-v10 .ny-fx9 .bs-card.seal .bs-stamp{animation:nyStampDown .16s cubic-bezier(.2,1.25,.3,1) both!important}
+.bigscreen.ny-v10 .ny-fx9 .ny-bits i{width:7px;height:7px;border-radius:1px;background:#f7d58e;box-shadow:0 0 4px rgba(255,214,140,.5)}
+.bigscreen.ny-v10 .ny-fx9 .ny-bits i:nth-child(1){left:15%;top:28%;--bx:-18px;--by:-12px;--br:-90deg}
+.bigscreen.ny-v10 .ny-fx9 .ny-bits i:nth-child(2){left:62%;top:22%;--bx:12px;--by:-16px;--br:70deg}
+.bigscreen.ny-v10 .ny-fx9 .ny-bits i:nth-child(3){left:74%;top:68%;--bx:18px;--by:8px;--br:120deg}
+.bigscreen.ny-v10 .ny-fx9 .ny-bits i:nth-child(4){left:38%;top:72%;--bx:-10px;--by:12px;--br:-50deg}
+.bigscreen.ny-v10 .ny-fx9 .bs-card.seal .ny-bits i{animation:nyBit9 .50s cubic-bezier(.16,.8,.3,1) both!important}
+.bigscreen.ny-v10.ny-finale .ny-fx9 .bs-winners{animation:ny9Finale .36s cubic-bezier(.2,1.1,.3,1) both!important}
+@keyframes ny9Finale{0%{transform:rotate(0)}35%{transform:rotate(.35deg)}70%{transform:rotate(-.22deg)}100%{transform:none}}
+
+/* ---------- 10 羊肉串香：炭火烤出 · 铁章烫下 ---------- */
+.bigscreen.ny-v10 .bs-winners.ny-fx10{animation:ny10Board .54s cubic-bezier(.18,1.05,.28,1) both!important;transform-origin:50% 100%}
+@keyframes ny10Board{
+  0%{opacity:0;transform:translateY(24px) rotateX(-16deg)}
+  60%{opacity:1;transform:translateY(-3px) rotateX(3deg)}
+  100%{opacity:1;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx10 .bs-card.ny10-row{animation:ny10BlankIn .50s cubic-bezier(.18,1.05,.28,1) both!important;animation-delay:calc(var(--d,0s) * .45)!important;overflow:visible}
+@keyframes ny10BlankIn{
+  0%{opacity:0;transform:translateY(18px) rotateX(-24deg)}
+  60%{opacity:1;transform:translateY(-2px) rotateX(4deg)}
+  100%{opacity:1;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx10 .ny10-no{opacity:.35;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx10 .bs-name{
+  opacity:0;filter:brightness(.3) saturate(.5);transform:scale(.985);
+  background:linear-gradient(100deg,#5f2410 0%,#ffcf86 24%,#fff7d8 44%,#ffcb7c 62%,#8a3d1a 82%,#ffe1a2 100%)!important;
+  background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;animation:none!important;
+}
+.bigscreen.ny-v10 .ny-fx10 .bs-card.on .bs-name{animation:ny10Roast .28s cubic-bezier(.2,.9,.25,1) both!important}
+.bigscreen.ny-v10 .ny-single .ny-fx10 .bs-card.on .bs-name{animation-duration:.54s!important}
+.bigscreen.ny-v10 .ny-fx10 .bs-card.on .ny10-no{opacity:1}
+@keyframes ny10Roast{
+  0%{opacity:0;filter:brightness(.28) saturate(.5);background-position:200% 0;transform:scale(.985)}
+  34%{opacity:1}
+  72%{filter:brightness(1.25) saturate(1.15);background-position:35% 0}
+  100%{opacity:1;filter:none;background-position:0 0;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx10 .bs-stamp.ny10-stamp{opacity:0;animation:none!important}
+.bigscreen.ny-v10 .ny-fx10 .bs-card.seal .bs-stamp{animation:nyStampDown .16s cubic-bezier(.2,1.25,.3,1) both!important}
+.bigscreen.ny-v10 .ny-fx10 .bs-card.seal{animation:ny10Jolt .18s ease-out both!important;animation-delay:0s!important}
+@keyframes ny10Jolt{0%{transform:translateY(0)}40%{transform:translateY(2px)}100%{transform:none}}
+.bigscreen.ny-v10 .ny-fx10 .ny-bits i{width:5px;height:5px;border-radius:50%;background:#ffb45a;box-shadow:0 0 8px 2px rgba(255,120,40,.7)}
+.bigscreen.ny-v10 .ny-fx10 .ny-bits i:nth-child(1){left:12%;bottom:32%;--bx:-10px;--by:-30px}
+.bigscreen.ny-v10 .ny-fx10 .ny-bits i:nth-child(2){left:34%;bottom:26%;--bx:7px;--by:-24px}
+.bigscreen.ny-v10 .ny-fx10 .ny-bits i:nth-child(3){left:68%;bottom:30%;--bx:-5px;--by:-34px}
+.bigscreen.ny-v10 .ny-fx10 .ny-bits i:nth-child(4){left:84%;bottom:34%;--bx:9px;--by:-22px}
+.bigscreen.ny-v10 .ny-fx10 .bs-card.seal .ny-bits i{animation:nyBit10 .55s ease-out both!important}
+.bigscreen.ny-v10.ny-finale .ny-fx10 .bs-winners{animation:ny10Sink .32s ease-out both!important}
+@keyframes ny10Sink{0%{transform:none}40%{transform:translateY(3px)}100%{transform:none}}
+
+/* ---------- 11 洋洋得意：宣纸铺开 · 逐字落墨 · 朱印 -- */
+.bigscreen.ny-v10 .bs-winners.ny-fx11{animation:ny11Board .58s cubic-bezier(.16,.94,.22,1) both!important;transform-origin:50% 50%;flex-wrap:nowrap!important;align-items:stretch!important}
+.bigscreen.ny-v10 .bs-winners.ny-fx11 .bs-card.ny11-row{width:100%!important;box-sizing:border-box}
+@keyframes ny11Board{
+  0%{opacity:.35;clip-path:inset(0 46% 0 46%);transform:scaleY(.96)}
+  60%{opacity:1;clip-path:inset(0 0 0 0);transform:scaleY(1.006)}
+  100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+}
+.bigscreen.ny-v10 .ny-fx11 .bs-card.ny11-row{animation:ny11BlankIn .40s ease-out both!important;animation-delay:calc(var(--d,0s) * .2)!important;overflow:visible}
+@keyframes ny11BlankIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.bigscreen.ny-v10 .ny-fx11 .ny11-stroke{opacity:0;transform:scaleX(.2);animation:none!important;transform-origin:0 50%}
+.bigscreen.ny-v10 .ny-fx11 .bs-card.on .ny11-stroke{animation:ny11Line .26s ease-out both!important}
+@keyframes ny11Line{from{opacity:0;transform:scaleX(.15)}to{opacity:.9;transform:scaleX(1)}}
+.bigscreen.ny-v10 .ny-fx11 .ny11-no{opacity:.38;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx11 .bs-card.on .ny11-no{opacity:1}
+.bigscreen.ny-v10 .ny-fx11 .bs-name{flex:1 1 0%!important;white-space:normal!important;line-height:1.16;min-height:0!important}
+.bigscreen.ny-v10 .ny-fx11 .ny-ch{display:inline-block;opacity:0}
+.bigscreen.ny-v10 .ny-fx11 .ny-ch.dot{width:auto;height:auto;min-width:0;border-radius:0;background:none;box-shadow:none}
+.bigscreen.ny-v10 .ny-fx11 .bs-card.on .ny-ch{animation:nyInkChar .20s cubic-bezier(.22,.86,.24,1) both!important;animation-delay:calc(var(--ci) * .055s)!important}
+.bigscreen.ny-v10 .ny-single .ny-fx11 .bs-card.on .ny-ch{animation-duration:.32s!important;animation-delay:calc(var(--ci) * .08s)!important}
+@keyframes nyInkChar{
+  0%{opacity:0;filter:blur(1.8px);transform:translateY(2px) scale(1.06)}
+  55%{opacity:.85;filter:blur(.4px)}
+  100%{opacity:1;filter:none;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx11 .ny11-seal{opacity:0;animation:none!important;--sr:-2deg;transform:scale(1.5) rotate(-10deg)}
+.bigscreen.ny-v10 .ny-fx11 .bs-card.seal .ny11-seal{animation:nyStampDown .16s cubic-bezier(.2,1.25,.3,1) both!important}
+.bigscreen.ny-v10 .ny-fx11 .ny11-drop{position:absolute!important;left:7%;bottom:4px;width:6px;height:6px;border-radius:50%;background:rgba(38,24,14,.78);opacity:0;z-index:2;pointer-events:none}
+.bigscreen.ny-v10 .ny-fx11 .bs-card.seal .ny11-drop{animation:ny11Drop .55s ease-out both!important}
+@keyframes ny11Drop{0%{opacity:0;transform:scale(.2)}18%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+.bigscreen.ny-v10 .ny-fx11 .ny-bits i{width:4px;height:4px;border-radius:50%;background:#2c1b10}
+.bigscreen.ny-v10 .ny-fx11 .ny-bits i:nth-child(1){left:74%;top:42%;--bx:10px;--by:14px}
+.bigscreen.ny-v10 .ny-fx11 .ny-bits i:nth-child(2){left:80%;top:58%;--bx:14px;--by:6px}
+.bigscreen.ny-v10 .ny-fx11 .ny-bits i:nth-child(3){left:71%;top:68%;--bx:6px;--by:17px}
+.bigscreen.ny-v10 .ny-fx11 .ny-bits i:nth-child(4){left:84%;top:36%;--bx:12px;--by:10px}
+.bigscreen.ny-v10 .ny-fx11 .bs-card.seal .ny-bits i{animation:nyBit11 .48s ease-out both!important}
+.bigscreen.ny-v10.ny-finale .ny-fx11 .bs-winners{animation:ny11Settle .32s ease-out both!important}
+@keyframes ny11Settle{0%{transform:scale(1)}45%{transform:scale(1.006,1.004)}100%{transform:none}}
+
+/* ---------- 12 扬帆起航：船票落位 · 检票打孔 · 油墨打印 ---------- */
+.bigscreen.ny-v10 .bs-winners.ny-fx12{animation:ny12Board .40s ease-out both!important}
+@keyframes ny12Board{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bigscreen.ny-v10 .ny-fx12 .bs-card.ny12-ticket{animation:ny12BlankIn .56s cubic-bezier(.18,1.04,.26,1) both!important;animation-delay:calc(var(--d,0s) * .5)!important;transform-origin:50% 0}
+@keyframes ny12BlankIn{
+  0%{opacity:0;transform:translateY(-20px) rotateX(30deg) rotate(-1.2deg)}
+  60%{opacity:1;transform:translateY(3px) rotateX(-3deg) rotate(.2deg)}
+  100%{opacity:1;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx12 .ny12-route{opacity:.55}
+.bigscreen.ny-v10 .ny-fx12 .ny12-seat{opacity:.38;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx12 .ny12-punch{position:absolute;left:2px;top:1px;width:9px;height:9px;border-radius:50%;background:#0b1a24;box-shadow:inset 0 0 0 1px rgba(255,244,214,.55),0 0 0 1px rgba(25,70,92,.35);opacity:0;z-index:3;pointer-events:none}
+.bigscreen.ny-v10 .ny-fx12 .bs-card.on .ny12-punch{animation:ny12Punch .12s steps(2,end) both!important}
+@keyframes ny12Punch{0%{opacity:0;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+.bigscreen.ny-v10 .ny-fx12 .bs-name{opacity:0;clip-path:inset(0 100% 0 0);animation:none!important}
+.bigscreen.ny-v10 .ny-fx12 .bs-card.on .bs-name{animation:ny12Print .27s steps(9,end) both!important;animation-delay:.06s!important}
+.bigscreen.ny-v10 .ny-single .ny-fx12 .bs-card.on .bs-name{animation-duration:.55s!important;animation-timing-function:steps(14,end)!important;animation-delay:.10s!important}
+@keyframes ny12Print{0%{opacity:.15;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+.bigscreen.ny-v10 .ny-fx12 .bs-card.on .ny12-seat{opacity:1}
+.bigscreen.ny-v10 .ny-fx12 .bs-card.on .ny12-route{opacity:1}
+.bigscreen.ny-v10 .ny-fx12 .ny12-round{opacity:0;animation:none!important;transform:scale(1.6) rotate(-12deg)}
+.bigscreen.ny-v10 .ny-fx12 .bs-card.seal .ny12-round{animation:ny12Round .17s cubic-bezier(.2,1.25,.3,1) both!important}
+@keyframes ny12Round{
+  0%{opacity:0;transform:scale(1.6) rotate(-14deg)}
+  60%{opacity:1;transform:scale(.92) rotate(2deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+.bigscreen.ny-v10 .ny-fx12 .ny-bits i{width:5px;height:5px;border-radius:50%;background:#f4e4c2;box-shadow:0 0 0 1px rgba(26,80,108,.18)}
+.bigscreen.ny-v10 .ny-fx12 .ny-bits i:nth-child(1){left:30%;top:18%;--bx:-14px;--by:12px;--br:120deg}
+.bigscreen.ny-v10 .ny-fx12 .ny-bits i:nth-child(2){left:33%;top:36%;--bx:-20px;--by:18px;--br:-80deg}
+.bigscreen.ny-v10 .ny-fx12 .ny-bits i:nth-child(3){left:27%;top:52%;--bx:-12px;--by:22px;--br:60deg}
+.bigscreen.ny-v10 .ny-fx12 .ny-bits i:nth-child(4){left:76%;top:64%;--bx:18px;--by:14px;--br:-100deg}
+.bigscreen.ny-v10 .ny-fx12 .bs-card.seal .ny-bits i{animation:nyBit12 .52s cubic-bezier(.2,.8,.3,1) both!important}
+.bigscreen.ny-v10.ny-finale .ny-fx12 .bs-card{animation:ny12Wind .44s cubic-bezier(.2,.8,.3,1) both!important;animation-delay:0s!important}
+.bigscreen.ny-v10.ny-finale .ny-fx12 .bs-card:nth-child(even){animation-name:ny12WindL!important}
+@keyframes ny12Wind{0%{transform:none}30%{transform:rotate(-1.2deg) translateY(-2px)}65%{transform:rotate(.5deg)}100%{transform:none}}
+@keyframes ny12WindL{0%{transform:none}30%{transform:rotate(1.2deg) translateY(-2px)}65%{transform:rotate(-.5deg)}100%{transform:none}}
+
+/* ---------- 13 亡羊补牢：金线吊牌 · 刻刀刻字 · 木屑 ---------- */
+.bigscreen.ny-v10 .bs-winners.ny-fx13{animation:ny13Board .40s ease-out both!important}
+@keyframes ny13Board{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.bigscreen.ny-v10 .ny-fx13 .bs-card.ny13-plaque{animation:ny13BlankIn .58s cubic-bezier(.18,1.02,.28,1) both!important;animation-delay:calc(var(--d,0s) * .5)!important;transform-origin:50% -18px}
+@keyframes ny13BlankIn{
+  0%{opacity:0;transform:translateY(-22px) rotate(-2.4deg)}
+  55%{opacity:1;transform:translateY(3px) rotate(1.8deg)}
+  78%{transform:translateY(-1px) rotate(-.8deg)}
+  100%{opacity:1;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx13 .bs-no{opacity:.35;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx13 .bs-card.on .bs-no{opacity:1}
+.bigscreen.ny-v10 .ny-fx13 .bs-name{
+  opacity:1;clip-path:inset(0 100% 0 0);animation:none!important;
+  background:linear-gradient(90deg,#8b5a30 0%,#ffd895 42%,#fff3ce 55%,#d79a52 100%)!important;
+  background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+.bigscreen.ny-v10 .ny-fx13 .bs-card.on .bs-name{animation:ny13Carve .28s steps(10,end) both,ny13Gold .60s ease-out both!important}
+.bigscreen.ny-v10 .ny-single .ny-fx13 .bs-card.on .bs-name{animation-duration:.52s,.82s!important}
+.bigscreen.ny-v10 .ny-fx13.n1{max-width:min(560px,92vw)}
+.bigscreen.ny-v10 .ny-fx13.n1 .ny13-plaque{width:min(100%,480px);min-height:clamp(210px,32vh,280px);padding:clamp(26px,3.2vh,38px) clamp(18px,2.4vw,30px) clamp(22px,2.8vh,30px)}
+.bigscreen.ny-v10 .ny-fx13.n1 .bs-name{font-size:clamp(30px,3.8vw,48px);line-height:1.26}
+@keyframes ny13Carve{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes ny13Gold{0%{background-position:180% 0;filter:brightness(.8)}45%{filter:brightness(1.12)}100%{background-position:0 0;filter:none}}
+.bigscreen.ny-v10 .ny-fx13 .bs-stamp.ny13-brand{opacity:0;animation:none!important;--sr:-3deg;transform:scale(1.5) rotate(-10deg)}
+.bigscreen.ny-v10 .ny-fx13 .bs-card.seal .bs-stamp.ny13-brand{animation:nyStampDown .16s cubic-bezier(.2,1.25,.3,1) both!important}
+.bigscreen.ny-v10 .ny-fx13 .ny-bits i{width:6px;height:3px;border-radius:1px;background:#c99256;box-shadow:0 0 3px rgba(90,50,20,.35)}
+.bigscreen.ny-v10 .ny-fx13 .ny-bits i:nth-child(1){left:30%;top:40%;--bx:-16px;--by:-12px;--br:-80deg}
+.bigscreen.ny-v10 .ny-fx13 .ny-bits i:nth-child(2){left:46%;top:66%;--bx:-8px;--by:12px;--br:60deg}
+.bigscreen.ny-v10 .ny-fx13 .ny-bits i:nth-child(3){left:62%;top:34%;--bx:14px;--by:-14px;--br:110deg}
+.bigscreen.ny-v10 .ny-fx13 .ny-bits i:nth-child(4){left:72%;top:60%;--bx:16px;--by:10px;--br:-50deg}
+.bigscreen.ny-v10 .ny-fx13 .bs-card.seal .ny-bits i{animation:nyBit13 .52s cubic-bezier(.2,.8,.3,1) both!important}
+.bigscreen.ny-v10.ny-finale .ny-fx13 .bs-card{animation:ny13Straighten .34s cubic-bezier(.2,1.1,.3,1) both!important;animation-delay:0s!important}
+@keyframes ny13Straighten{0%{transform:none}35%{transform:rotate(-1deg)}70%{transform:rotate(.4deg)}100%{transform:none}}
+
+/* ---------- 14 为时羊晚：铜牌翻面 · 逐字回弹 · 中奖灯亮 ---------- */
+.bigscreen.ny-v10 .bs-winners.ny-fx14{animation:ny14Board .40s ease-out both!important}
+@keyframes ny14Board{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:none}}
+.bigscreen.ny-v10 .ny-fx14 .bs-card.ny14-row{animation:ny14BlankIn .42s ease-out both!important;animation-delay:calc(var(--d,0s) * .45)!important;overflow:visible}
+@keyframes ny14BlankIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.bigscreen.ny-v10 .ny-fx14 .ny14-no{opacity:.35;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx14 .bs-card.on .ny14-no{opacity:1}
+.bigscreen.ny-v10 .ny-fx14 .ny14-char{
+  position:relative;animation:none!important;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(180deg,#3b3355 0%,#2a2540 49%,#12101f 51%,#1c1930 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,220,150,.10);
+}
+.bigscreen.ny-v10 .ny-fx14 .ny14-char::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(255,214,146,.32);box-shadow:0 0 4px rgba(255,196,110,.2);transition:opacity .12s ease}
+.bigscreen.ny-v10 .ny-fx14 .ny14-char.dot{min-width:14px!important;width:14px;padding:0!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.bigscreen.ny-v10 .ny-fx14 .ny14-char.dot::after{display:none!important}
+.bigscreen.ny-v10 .ny-fx14 .bs-card.on .ny14-char{animation:ny14FlipChar .22s cubic-bezier(.2,1.22,.3,1) both!important;animation-delay:calc(var(--ci) * .052s)!important}
+.bigscreen.ny-v10 .ny-single .ny-fx14 .bs-card.on .ny14-char{animation-duration:.28s!important;animation-delay:calc(var(--ci) * .075s)!important}
+.bigscreen.ny-v10 .ny-fx14 .bs-card.on .ny14-char::after{opacity:0}
+@keyframes ny14FlipChar{
+  0%{transform:rotateX(-90deg) scaleY(.78);opacity:.25;color:transparent;-webkit-text-fill-color:transparent}
+  55%{transform:rotateX(12deg) scaleY(1.04);opacity:1;color:#ffe4ad;-webkit-text-fill-color:#ffe4ad}
+  78%{transform:rotateX(-4deg) scaleY(.99);color:#ffe4ad;-webkit-text-fill-color:#ffe4ad}
+  100%{transform:rotateX(0) scaleY(1);opacity:1;color:#ffe9bb;-webkit-text-fill-color:#ffe9bb}
+}
+.bigscreen.ny-v10 .ny-fx14 .ny14-status{opacity:0;animation:none!important}
+.bigscreen.ny-v10 .ny-fx14 .bs-card.seal .ny14-status{animation:ny14Lamp .22s ease-out both!important}
+@keyframes ny14Lamp{
+  0%{opacity:0;filter:brightness(.4);box-shadow:0 0 0 rgba(255,210,130,0)}
+  55%{opacity:1;filter:brightness(1.5);box-shadow:0 0 18px rgba(255,200,110,.55)}
+  100%{opacity:1;filter:none;box-shadow:0 0 10px rgba(255,200,110,.28)}
+}
+.bigscreen.ny-v10 .ny-fx14 .bs-card.seal{animation:ny14RowLamp .26s ease-out both!important;animation-delay:0s!important}
+@keyframes ny14RowLamp{
+  0%{box-shadow:inset 0 0 0 1px rgba(230,194,124,.10),inset 0 0 18px rgba(0,0,0,.55),0 0 0 rgba(255,200,110,0)}
+  55%{box-shadow:inset 0 0 0 1px rgba(255,224,158,.42),inset 0 0 18px rgba(255,190,90,.10),0 0 26px rgba(255,190,90,.30)}
+  100%{box-shadow:inset 0 0 0 1px rgba(230,194,124,.22),inset 0 0 18px rgba(0,0,0,.45),0 8px 22px rgba(0,0,0,.30)}
+}
+.bigscreen.ny-v10 .ny-fx14 .ny-bits i{width:4px;height:4px;background:#ffe2a0;box-shadow:0 0 8px #ffcc66;transform:rotate(45deg)}
+.bigscreen.ny-v10 .ny-fx14 .ny-bits i:nth-child(1){left:16%;top:38%;--bx:-10px;--by:-16px}
+.bigscreen.ny-v10 .ny-fx14 .ny-bits i:nth-child(2){left:42%;top:28%;--bx:4px;--by:-20px}
+.bigscreen.ny-v10 .ny-fx14 .ny-bits i:nth-child(3){left:74%;top:34%;--bx:10px;--by:-14px}
+.bigscreen.ny-v10 .ny-fx14 .ny-bits i:nth-child(4){left:84%;top:64%;--bx:12px;--by:8px}
+.bigscreen.ny-v10 .ny-fx14 .bs-card.seal .ny-bits i{animation:nyBit14 .46s ease-out both!important}
+.bigscreen.ny-v10.ny-finale .ny-fx14 .bs-winners{animation:ny14Midnight .42s ease-out both!important}
+@keyframes ny14Midnight{0%{filter:brightness(1)}35%{filter:brightness(1.14)}100%{filter:none}}
+.bigscreen.ny-v10.ny-finale .ny-fx14 .ny14-status{animation:ny14LampFinal .45s ease-out both!important}
+@keyframes ny14LampFinal{0%{box-shadow:0 0 10px rgba(255,200,110,.28)}40%{box-shadow:0 0 26px rgba(255,214,140,.65)}100%{box-shadow:0 0 10px rgba(255,200,110,.28)}}
+
+/* ---------- 15 百羊好合：红绳席卡 · 金线绣字 · 同心结 ---------- */
+.bigscreen.ny-v10 .bs-winners.ny-fx15{animation:ny15Board .40s ease-out both!important}
+@keyframes ny15Board{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.bigscreen.ny-v10 .ny-fx15 .bs-card.ny15-seat{animation:ny15BlankIn .56s cubic-bezier(.18,1.04,.28,1) both!important;animation-delay:calc(var(--d,0s) * .5)!important;transform-origin:50% 0}
+@keyframes ny15BlankIn{
+  0%{opacity:0;transform:translateY(-20px) rotateX(-20deg) scale(.96)}
+  58%{opacity:1;transform:translateY(3px) rotateX(4deg) scale(1.008)}
+  100%{opacity:1;transform:none}
+}
+.bigscreen.ny-v10 .ny-fx15 .ny15-plate{opacity:.4;transition:opacity .2s ease}
+.bigscreen.ny-v10 .ny-fx15 .bs-card.on .ny15-plate{opacity:1}
+.bigscreen.ny-v10 .ny-fx15 .bs-name{
+  opacity:0;clip-path:inset(0 100% 0 0);animation:none!important;
+  background:linear-gradient(96deg,#ffe1a4 0%,#fff6dc 30%,#ffd07c 55%,#ffe9b8 80%,#d99852 100%)!important;
+  background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+.bigscreen.ny-v10 .ny-fx15 .bs-card.on .bs-name{animation:ny15Embroider .30s cubic-bezier(.22,.86,.24,1) both,ny15Thread .62s ease-out both!important}
+.bigscreen.ny-v10 .ny-single .ny-fx15 .bs-card.on .bs-name{animation-duration:.56s,.85s!important}
+@keyframes ny15Embroider{0%{opacity:0;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes ny15Thread{0%{background-position:180% 0}100%{background-position:0 0}}
+.bigscreen.ny-v10 .ny-fx15 .ny15-seal{opacity:0;animation:none!important;transform:scale(1.5) rotate(8deg)}
+.bigscreen.ny-v10 .ny-fx15 .bs-card.seal .ny15-seal{animation:ny15KnotSeal .18s cubic-bezier(.2,1.25,.3,1) both!important}
+@keyframes ny15KnotSeal{
+  0%{opacity:0;transform:scale(1.55) rotate(10deg)}
+  60%{opacity:1;transform:scale(.9) rotate(-3deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+.bigscreen.ny-v10 .ny-fx15 .ny-bits i{width:4px;height:4px;border-radius:50%;background:#ffe3a0;box-shadow:0 0 5px rgba(255,214,140,.5)}
+.bigscreen.ny-v10 .ny-fx15 .ny-bits i:nth-child(1){left:72%;top:26%;--bx:12px;--by:-14px}
+.bigscreen.ny-v10 .ny-fx15 .ny-bits i:nth-child(2){left:80%;top:46%;--bx:16px;--by:-4px}
+.bigscreen.ny-v10 .ny-fx15 .ny-bits i:nth-child(3){left:76%;top:68%;--bx:10px;--by:14px}
+.bigscreen.ny-v10 .ny-fx15 .ny-bits i:nth-child(4){left:66%;top:78%;--bx:4px;--by:18px}
+.bigscreen.ny-v10 .ny-fx15 .bs-card.seal .ny-bits i{animation:nyBit15 .62s ease-out both!important}
+.bigscreen.ny-v10.ny-finale .ny-fx15 .bs-card{animation:ny15CloseIn .40s cubic-bezier(.2,.9,.3,1) both!important;animation-delay:0s!important}
+@keyframes ny15CloseIn{0%{transform:none}38%{transform:translateY(-2px) scale(1.008)}100%{transform:none}}
+
+/* ---------- 收束：停在干净定格，背景不再一直动 ---------- */
+.bigscreen.ny-v10.ny-finale .bs-ny-decor i,
+.bigscreen.ny-v10.ny-finale .bs-stardust i{animation-play-state:paused!important}
+.bigscreen.ny-v10.ny-finale .ny10-grill i{animation:none!important;transform:none!important}
+
+/* ---------- 跳过或减少动态：直接呈现完整名单 ---------- */
+.bigscreen.ny-v10.ny-skip .ny-slot,
+.bigscreen.ny-v10.ny-skip .ny-bits{display:none!important}
+.bigscreen.ny-v10.ny-skip .ny-slot{opacity:0!important}
+.bigscreen.ny-v10.ny-skip .bs-underlay,
+.bigscreen.ny-v10.ny-skip .bs-rays,
+.bigscreen.ny-v10.ny-skip .bs-glow,
+.bigscreen.ny-v10.ny-skip .bs-vignette,
+.bigscreen.ny-v10.ny-skip .bs-ny-decor{animation:none!important}
+.bigscreen.ny-v10.ny-skip .bs-underlay{opacity:1!important}
+.bigscreen.ny-v10.ny-skip .bs-rays{opacity:.26!important}
+.bigscreen.ny-v10.ny-skip .bs-glow{opacity:.5!important}
+.bigscreen.ny-v10.ny-skip .bs-vignette{opacity:.82!important}
+.bigscreen.ny-v10.ny-skip .bs-ny-decor{opacity:1!important}
+.bigscreen.ny-v10.ny-skip .bs-dim.on{animation:none!important;opacity:.30!important}
+.bigscreen.ny-v10.ny-skip .bs-frame{animation:none!important;border-color:rgba(226,186,120,.34)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 0 120px rgba(0,0,0,.7)!important}
+.bigscreen.ny-v10.ny-skip .bs-head,
+.bigscreen.ny-v10.ny-skip .bs-prize,
+.bigscreen.ny-v10.ny-skip .bs-label,
+.bigscreen.ny-v10.ny-skip .bs-foot,
+.bigscreen.ny-v10.ny-skip .bs-corner,
+.bigscreen.ny-v10.ny-skip .bs-star{animation:none!important;opacity:1!important}
+.bigscreen.ny-v10.ny-skip .bs-winners,
+.bigscreen.ny-v10.ny-skip .bs-card{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}
+.bigscreen.ny-v10.ny-skip .bs-name,
+.bigscreen.ny-v10.ny-skip .ny-ch{animation:none!important;opacity:1!important;clip-path:none!important;filter:none!important;transform:none!important}
+.bigscreen.ny-v10.ny-skip .bs-stamp,
+.bigscreen.ny-v10.ny-skip .ny11-seal,
+.bigscreen.ny-v10.ny-skip .ny12-round,
+.bigscreen.ny-v10.ny-skip .ny14-status,
+.bigscreen.ny-v10.ny-skip .ny15-seal{animation:none!important;opacity:1!important;filter:none!important}
+.bigscreen.ny-v10.ny-skip .ny9-cap,
+.bigscreen.ny-v10.ny-skip .ny9-cut,
+.bigscreen.ny-v10.ny-skip .ny10-no,
+.bigscreen.ny-v10.ny-skip .ny11-no,
+.bigscreen.ny-v10.ny-skip .ny12-route,
+.bigscreen.ny-v10.ny-skip .ny12-seat,
+.bigscreen.ny-v10.ny-skip .ny13-no,
+.bigscreen.ny-v10.ny-skip .bs-no,
+.bigscreen.ny-v10.ny-skip .ny14-no,
+.bigscreen.ny-v10.ny-skip .ny15-plate{opacity:1!important}
+.bigscreen.ny-v10.ny-skip .ny11-stroke{animation:none!important;opacity:.9!important;transform:scaleX(1)!important}
+.bigscreen.ny-v10.ny-skip .ny11-drop{display:none!important}
+.bigscreen.ny-v10.ny-skip .ny14-char{animation:none!important;opacity:1!important;transform:none!important;color:#ffe9bb!important;-webkit-text-fill-color:#ffe9bb!important}
+.bigscreen.ny-v10.ny-skip .ny14-char::after{opacity:0!important}
+.bigscreen.ny-v10.ny-skip .ny10-grill i{animation-play-state:paused!important}
+
+@media (max-width:720px){
+  .bigscreen.ny-v10 .ny-slot{font-size:10px;letter-spacing:.24em;text-indent:.24em;padding:4px 8px}
+  .bigscreen.ny-v10 .ny-fx10 .ny10-dots{display:none}
+  .bigscreen.ny-v10 .ny-fx10 .bs-card.ny10-row{gap:6px;padding:7px 8px}
+  .bigscreen.ny-v10 .ny-fx10 .ny10-grill{width:22px}
+  .bigscreen.ny-v10 .ny-fx10.n1 .bs-name{font-size:clamp(22px,6.2vw,28px)!important}
+  .bigscreen.ny-v10 .ny-fx11 .bs-name{min-height:0!important}
+  .bigscreen.ny-v10 .ny-fx11.n1{max-width:94vw!important}
+  .bigscreen.ny-v10 .ny-fx11 .ny11-row{padding:8px 2px;gap:6px}
+  .bigscreen.ny-v10 .ny-fx11 .ny11-no{min-width:52px}
+  .bigscreen.ny-v10 .ny-fx11 .bs-name{font-size:clamp(22px,6.6vw,30px)}
+  .bigscreen.ny-v10 .ny-fx11.n1 .bs-card.ny11-row .bs-name{font-size:clamp(24px,7.2vw,34px)!important}
+  .bigscreen.ny-v10 .ny-fx11 .ny11-seal{padding:4px 7px}
+  .bigscreen.ny-v10 .ny-fx11 .ny11-drop{display:none}
+}
